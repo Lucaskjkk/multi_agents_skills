@@ -677,5 +677,73 @@
   "strategies": [
     "parallel",
     "sequential"
+  ],
+  "kind_permissions": {
+    "design": [
+      "design",
+      "review"
+    ],
+    "implement": [
+      "design",
+      "implement",
+      "verify",
+      "review"
+    ],
+    "verify": [
+      "design",
+      "implement",
+      "verify",
+      "review"
+    ],
+    "review": [
+      "design",
+      "review"
+    ],
+    "docs": [
+      "docs",
+      "review"
+    ]
+  },
+  "phase_kinds": {
+    "discovery": [
+      "design",
+      "review"
+    ],
+    "architecture": [
+      "design",
+      "review"
+    ],
+    "planning": [
+      "design",
+      "review"
+    ],
+    "implementation": [
+      "implement",
+      "docs",
+      "review"
+    ],
+    "integration": [
+      "implement",
+      "verify",
+      "docs"
+    ],
+    "qa": [
+      "verify",
+      "docs",
+      "review"
+    ],
+    "security": [
+      "review"
+    ],
+    "delivery": [
+      "docs"
+    ]
+  },
+  "run_scoped_docs": [
+    "IMPLEMENTATION_PLAN.md",
+    "TEST_REPORT.md",
+    "SECURITY_REVIEW.md",
+    "ENGINEERING_REPORT.md",
+    "PROJECT_STATUS.md"
   ]
 }

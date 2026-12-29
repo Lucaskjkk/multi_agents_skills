@@ -1,0 +1,19 @@
+{
+  "task_id": "T01",
+  "status": "completed",
+  "summary": "What was done",
+  "files_changed": [],
+  "evidence": [
+    "Command run and its result, or the artifact inspected"
+  ],
+  "acceptance": [
+    {
+      "criterion": "Exact criterion text from the assignment",
+      "met": true
+    }
+  ],
+  "blockers": [],
+  "deviations": [],
+  "proposed_changes": [],
+  "findings": []
+}

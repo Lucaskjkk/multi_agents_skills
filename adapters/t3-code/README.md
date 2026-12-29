@@ -1,0 +1,17 @@
+# T3 Code
+
+T3 Code drives other harnesses, so there is no separate adapter. Install for the provider you use, for example `--harness claude-code` or `--harness codex`, then run **Restart agent session** from the command palette. Invoke with `$ai-engineering-team`.
+
+## Delegation
+
+- **Provider-native subagents** use the installed `aet-*` agents.
+- **`delegate_task`** starts a child thread, optionally on another provider or model or in an isolated git worktree. Pass the full assignment. For a linked machine, the skill must exist at the same path there, so prefer a project-level install committed to the repository.
+
+## Limitations
+
+- Provider-native subagents are read-only in the UI.
+- A ChatGPT account connection for Codex lacks Codex subagents; the Codex CLI sign-in has them.
+- OpenCode 1.x has limited support.
+- A `delegate_task` child cannot exceed its parent's permission mode.
+- The `:skill-name` expander pastes instructions as text, which loses the skill's base directory. Use `$`.
+- The installer copies files because symlinked skill folders have caused discovery problems in the past.
