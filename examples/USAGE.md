@@ -4,12 +4,12 @@ Speak normally. If your harness does not pick up the skill, name it: `/ai-engine
 
 | You say | Workflow | Mode | Likely team |
 | --- | --- | --- | --- |
-| Start a new project: fleet management platform. | new-project | supervised | product, architect, backend, frontend, database, QA, writer |
+| Start a new project: fleet management platform. | new-project | supervised | product, architect, backend, frontend, database, QA, bug hunter, writer |
 | Design the architecture for a multi-tenant SaaS. | new-project | planning | product, architect, database, security |
-| Implement a new authentication module. | new-feature | supervised | backend, QA, security |
-| Review the architecture and identify technical risks. | code-review | supervised | architect, QA |
-| Refactor this application following Clean Architecture. | refactoring | supervised | architect, QA, and the owners of the affected code |
-| Build an ML pipeline for vehicle failure prediction. | new-project | supervised | product, architect, ML, QA |
+| Implement a new authentication module. | new-feature | supervised | backend, QA, bug hunter, security |
+| Review the architecture and identify technical risks. | code-review | supervised | architect, QA, bug hunter |
+| Refactor this application following Clean Architecture. | refactoring | supervised | architect, QA, bug hunter, and the owners of the affected code |
+| Build an ML pipeline for vehicle failure prediction. | new-project | supervised | product, architect, ML, QA, bug hunter |
 
 The orchestrator adjusts the team after inspecting your repository.
 

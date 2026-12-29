@@ -1,6 +1,6 @@
 # AI Engineering Team
 
-A portable engineering workflow packaged as an [Agent Skill](https://agentskills.io/specification). A Chief Engineer orchestrator selects the specialists a request needs and takes the work through discovery, architecture, planning, implementation, integration, QA, security review and delivery, with shared documents, approval gates and recorded evidence.
+A portable engineering workflow packaged as an [Agent Skill](https://agentskills.io/specification). A Chief Engineer orchestrator selects the specialists a request needs and takes the work through discovery, architecture, planning, implementation, integration, QA, bug review (Bugbot), security review and delivery, with shared documents, approval gates and recorded evidence.
 
 It works in Claude Code, Codex, Cursor, OpenCode, T3 Code and other harnesses that read Agent Skills.
 
@@ -24,12 +24,13 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    1[Discovery] --> 2[Architecture] --> 3[Planning] --> 4[Implementation] --> 5[Integration] --> 6[QA] --> 7[Security] --> 8[Delivery]
+    1[Discovery] --> 2[Architecture] --> 3[Planning] --> 4[Implementation] --> 5[Integration] --> 6[QA] --> 9[Bug review] --> 7[Security] --> 8[Delivery]
+    9 -. defects .-> 4
     6 -. defects .-> 4
     7 -. defects .-> 4
 ```
 
-- **Skills** hold the instructions. Ten specialists cover product, architecture, backend, frontend, database, QA, security, DevOps, ML and documentation.
+- **Skills** hold the instructions. Eleven specialists cover product, architecture, backend, frontend, database, QA, bug hunting, security, DevOps, ML and documentation.
 - **The policy** (`rules/orchestration-policy.md`, generated from `core/policy.json`) defines selection, phases and approvals.
 - **Delegation** uses the harness's built-in subagents. Without subagents the same plan runs sequentially in one session.
 - **Optional extras** for those who want them: the `teamctl` script, which enforces the same policy in Python, and pre-registered `aet-*` subagents.

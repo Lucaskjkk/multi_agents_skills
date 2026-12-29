@@ -10,5 +10,6 @@
 4. **Implementation.** Follow existing patterns.
 5. **Integration.** Verify the feature inside the running application and check backward compatibility.
 6. **QA.** Run new tests and the relevant regression suite.
-7. **Security.** Focus on the new surface.
-8. **Delivery.** Summarize the change and any migration or configuration steps.
+7. **Bug review.** Run Bugbot, or the bug-hunter fallback, on the changes. See [bug-review.md](../rules/bug-review.md).
+8. **Security.** Focus on the new surface.
+9. **Delivery.** Summarize the change and any migration or configuration steps.

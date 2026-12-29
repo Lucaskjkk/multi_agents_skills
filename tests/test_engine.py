@@ -279,6 +279,18 @@ class EngineTests(Base):
         self.assertIn("ADR-002", d.read_text())
         self.assertTrue(list((self.ctx / "history").iterdir()))
 
+    def test_bug_review_gate(self):
+        self.init()
+        self.advance("bugbot")
+        t = self.task_in("bugbot", "bug-hunter")
+        self.cli("start", t["id"], "--execution", "native-subagent", "--invocation", "rev-1")
+        self.cli("submit", t["id"], "--handoff", self.handoff(t, findings=[{"severity": "high", "description": "off by one"}]))
+        self.cli("review", t["id"])
+        self.fill("BUG_REVIEW.md")
+        self.assertIn("off by one", self.cli("gate", "bugbot", ok=False))
+        self.cli("reopen", "implementation", "--note", "fix")
+        self.advance("security")
+
     def test_planning_mode_blocks_code(self):
         self.init(mode="planning")
         tasks = self.state()["tasks"]

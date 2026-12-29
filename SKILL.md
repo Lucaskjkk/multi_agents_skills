@@ -65,12 +65,13 @@ Determine the traits of this specific piece of work and select specialists using
 | [ml-engineer](skills/ml-engineer/SKILL.md) | Machine learning |
 | [devops-engineer](skills/devops-engineer/SKILL.md) | Build, deployment, operations |
 | [qa-engineer](skills/qa-engineer/SKILL.md) | Verification |
+| [bug-hunter](skills/bug-hunter/SKILL.md) | Bug review of the diff (Bugbot step) |
 | [security-engineer](skills/security-engineer/SKILL.md) | Threats and vulnerabilities |
 | [technical-writer](skills/technical-writer/SKILL.md) | Documentation |
 
 ### 3. Run the lifecycle
 
-Discovery, architecture, planning, implementation, integration, QA, security review, delivery. The workflow and mode decide which apply. For each phase, dispatch ready tasks, review their results, and close the phase through its gate.
+Discovery, architecture, planning, implementation, integration, QA, bug review (Bugbot), security review, delivery. The workflow and mode decide which apply. For each phase, dispatch ready tasks, review their results, and close the phase through its gate.
 
 Apply [architecture](rules/architecture.md), [coding standards](rules/coding-standards.md), [security](rules/security.md), [testing](rules/testing.md) and [git workflow](rules/git-workflow.md).
 
@@ -97,7 +98,7 @@ Before accepting a task, open the changed files, confirm they stay within owned 
 
 ## Deliverables
 
-In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from the files in `templates/`, such as [prd.md](templates/prd.md). Documents that do not apply say so and why. Plus the working software when the mode includes implementation.
+In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `BUG_REVIEW.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from the files in `templates/`, such as [prd.md](templates/prd.md). Documents that do not apply say so and why. Plus the working software when the mode includes implementation.
 
 ## Quality criteria
 

@@ -3,8 +3,8 @@
 | Requirement | Where | How it is checked |
 | --- | --- | --- |
 | Orchestrator and selective activation | `SKILL.md`, `rules/orchestration.md`, `rules/teamctl.md`, `core/policy.json` | Scenario tests |
-| Ten specialists with the required sections | `skills/` | `test_repository.py` |
-| Eight-phase lifecycle with verified gates | `core/policy.json`, `gate_problems` | Lifecycle and gate tests |
+| Eleven specialists with the required sections | `skills/` | `test_repository.py` |
+| Nine-phase lifecycle with verified gates | `core/policy.json`, `gate_problems` | Lifecycle and gate tests |
 | Engineering standards | `rules/` | Review |
 | Shared project memory and decision history | `templates/`, `init`, append-only check on `DECISIONS.md` | `test_security_rework_and_decisions` |
 | Agent Skills compliance | Frontmatter of all skills | `test_spec_compliance`; official `agentskills validate` on the installed bundle |
