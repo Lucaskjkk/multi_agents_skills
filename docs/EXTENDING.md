@@ -20,3 +20,7 @@ Add it to `workflows` and `routing` in the policy, write `workflows/<id>.md`, li
 ## Behavioral evaluation
 
 The automated suite checks the control plane and the structure of the instructions. To evaluate a particular model and harness, give it the requests in `tests/scenarios/` in an empty repository and compare `project-context/state.json` with the expectations.
+
+## Rebuild the download
+
+Run `python3 scripts/package.py` and commit `dist/ai-engineering-team.zip`. The tests fail if the ZIP is out of date.
