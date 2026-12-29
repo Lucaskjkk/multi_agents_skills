@@ -1,0 +1,681 @@
+{
+  "version": "1.0.0",
+  "skill_name": "ai-engineering-team",
+  "agent_prefix": "aet-",
+  "orchestrator": "orchestrator",
+  "default_mode": "supervised",
+  "max_parallel": 3,
+  "max_attempts": 3,
+  "traits": {
+    "backend": "Server-side code, an API, a CLI, a library or a worker is built or changed.",
+    "frontend": "A user interface is built or changed.",
+    "database": "Persistent structured storage, a schema or a migration is built or changed.",
+    "auth": "Authentication or authorization is involved.",
+    "multi_tenant": "Several tenants share the system and must be isolated.",
+    "sensitive_data": "Personal, financial, health or other confidential data is handled.",
+    "ml": "A machine learning model, training pipeline or inference path is involved.",
+    "deployment": "Containers, CI/CD, infrastructure, deployment or monitoring are in scope.",
+    "external_api": "The work consumes an independently owned API or backend.",
+    "complex": "Several modules, a rich domain, or demanding scale or reliability targets.",
+    "architecture_change": "The work changes or examines system structure, boundaries or technology choices.",
+    "unclear_requirements": "Requirements, business rules or acceptance criteria still need to be worked out.",
+    "docs": "Dedicated user or developer documentation is requested or needed."
+  },
+  "phases": [
+    {
+      "id": "discovery",
+      "title": "Discovery",
+      "docs": [
+        "PRD.md"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "docs": [
+        "ARCHITECTURE.md",
+        "DATABASE_SCHEMA.md",
+        "API_CONTRACTS.md",
+        "DECISIONS.md"
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Planning",
+      "docs": [
+        "IMPLEMENTATION_PLAN.md"
+      ]
+    },
+    {
+      "id": "implementation",
+      "title": "Implementation",
+      "docs": []
+    },
+    {
+      "id": "integration",
+      "title": "Integration",
+      "docs": [],
+      "requires_check": true
+    },
+    {
+      "id": "qa",
+      "title": "Quality assurance",
+      "docs": [
+        "TEST_REPORT.md"
+      ],
+      "requires_check": true
+    },
+    {
+      "id": "security",
+      "title": "Security review",
+      "docs": [
+        "SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Final delivery",
+      "docs": [
+        "ENGINEERING_REPORT.md"
+      ]
+    }
+  ],
+  "workflows": {
+    "new-project": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "needs_implementer": true,
+      "writes_code": true,
+      "selection": {
+        "backend-engineer": [
+          "backend"
+        ],
+        "frontend-engineer": [
+          "frontend"
+        ],
+        "database-architect": [
+          "database"
+        ],
+        "ml-engineer": [
+          "ml"
+        ],
+        "devops-engineer": [
+          "deployment"
+        ],
+        "product-engineer": "always",
+        "software-architect": "always",
+        "qa-engineer": "always",
+        "security-engineer": [
+          "auth",
+          "multi_tenant",
+          "sensitive_data",
+          "deployment"
+        ],
+        "technical-writer": [
+          "docs",
+          "complex"
+        ]
+      }
+    },
+    "new-feature": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "needs_implementer": true,
+      "writes_code": true,
+      "selection": {
+        "backend-engineer": [
+          "backend"
+        ],
+        "frontend-engineer": [
+          "frontend"
+        ],
+        "database-architect": [
+          "database"
+        ],
+        "ml-engineer": [
+          "ml"
+        ],
+        "devops-engineer": [
+          "deployment"
+        ],
+        "product-engineer": [
+          "unclear_requirements",
+          "complex"
+        ],
+        "software-architect": [
+          "architecture_change",
+          "complex",
+          "multi_tenant"
+        ],
+        "qa-engineer": "always",
+        "security-engineer": [
+          "auth",
+          "multi_tenant",
+          "sensitive_data"
+        ],
+        "technical-writer": [
+          "docs"
+        ]
+      }
+    },
+    "refactoring": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "needs_implementer": true,
+      "writes_code": true,
+      "selection": {
+        "backend-engineer": [
+          "backend"
+        ],
+        "frontend-engineer": [
+          "frontend"
+        ],
+        "database-architect": [
+          "database"
+        ],
+        "ml-engineer": [
+          "ml"
+        ],
+        "devops-engineer": [
+          "deployment"
+        ],
+        "product-engineer": [
+          "unclear_requirements"
+        ],
+        "software-architect": [
+          "architecture_change",
+          "complex"
+        ],
+        "qa-engineer": "always",
+        "security-engineer": [
+          "auth",
+          "multi_tenant",
+          "sensitive_data"
+        ],
+        "technical-writer": [
+          "docs"
+        ]
+      }
+    },
+    "debugging": {
+      "phases": [
+        "discovery",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "needs_implementer": true,
+      "writes_code": true,
+      "selection": {
+        "backend-engineer": [
+          "backend"
+        ],
+        "frontend-engineer": [
+          "frontend"
+        ],
+        "database-architect": [
+          "database"
+        ],
+        "ml-engineer": [
+          "ml"
+        ],
+        "devops-engineer": [
+          "deployment"
+        ],
+        "product-engineer": [],
+        "software-architect": [
+          "architecture_change"
+        ],
+        "qa-engineer": "always",
+        "security-engineer": [
+          "auth",
+          "multi_tenant",
+          "sensitive_data"
+        ],
+        "technical-writer": [
+          "docs"
+        ]
+      }
+    },
+    "code-review": {
+      "phases": [
+        "discovery",
+        "planning",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "needs_implementer": false,
+      "writes_code": false,
+      "selection": {
+        "backend-engineer": [
+          "backend"
+        ],
+        "frontend-engineer": [
+          "frontend"
+        ],
+        "database-architect": [
+          "database"
+        ],
+        "ml-engineer": [
+          "ml"
+        ],
+        "devops-engineer": [
+          "deployment"
+        ],
+        "product-engineer": [
+          "unclear_requirements"
+        ],
+        "software-architect": [
+          "architecture_change",
+          "complex",
+          "multi_tenant"
+        ],
+        "qa-engineer": "always",
+        "security-engineer": [
+          "auth",
+          "multi_tenant",
+          "sensitive_data",
+          "backend",
+          "deployment"
+        ],
+        "technical-writer": [
+          "docs"
+        ]
+      }
+    }
+  },
+  "routing": [
+    {
+      "workflow": "code-review",
+      "patterns": [
+        "\\b(code|architecture|security|design|pr) review\\b",
+        "^(please )?(review|audit|assess|evaluate|critique)\\b",
+        "\\breview (the|this|my|our)\\b"
+      ]
+    },
+    {
+      "workflow": "debugging",
+      "patterns": [
+        "\\b(debug|bug|investigate|crash(es|ing)?|broken|failing|fails|regression|stack ?trace|not working|doesn'?t work|why (is|does|do))\\b",
+        "^fix\\b"
+      ]
+    },
+    {
+      "workflow": "refactoring",
+      "patterns": [
+        "\\b(refactor\\w*|restructur\\w*|clean ?up|moderni[sz]e|decouple|migrate)\\b"
+      ]
+    },
+    {
+      "workflow": "new-project",
+      "patterns": [
+        "\\b(new project|from scratch|greenfield|start a)\\b",
+        "^(please )?(build|create|design|develop|start|plan)\\b.*\\b(app|application|platform|system|saas|service|api|pipeline|website|site|frontend|dashboard|tool|cli|architecture)\\b"
+      ]
+    },
+    {
+      "workflow": "new-feature",
+      "patterns": [
+        "\\b(add|implement|extend|introduce|support|feature|module|integrate)\\b"
+      ]
+    }
+  ],
+  "planning_patterns": [
+    "^(please )?(design|plan|architect|draft|propose|outline)\\b",
+    "\\b(planning only|plan only|no code|without (writing|changing) code)\\b"
+  ],
+  "trait_hints": {
+    "backend": [
+      "\\b(api|rest|graphql|grpc|backend|server|service|endpoint|cli|crud|saas|platform|microservice|webhook|worker|module)s?\\b"
+    ],
+    "frontend": [
+      "\\b(frontend|front-end|ui|react|vue|angular|svelte|next\\.?js|dashboard|website|web ?app|page|screen|component|crud|saas|platform|interface)s?\\b"
+    ],
+    "database": [
+      "\\b(database|db|sql|postgres\\w*|mysql|sqlite|mongo\\w*|schema|migration|crud|saas|platform|persist\\w*|storage)s?\\b"
+    ],
+    "auth": [
+      "\\b(auth\\w*|login|sign[- ]?in|oauth\\w*|jwt|rbac|permission|sso|multi-?tenant|saas)s?\\b"
+    ],
+    "multi_tenant": [
+      "\\b(multi-?tenan\\w*|tenants?|tenancy|saas)\\b"
+    ],
+    "sensitive_data": [
+      "\\b(payment|pii|personal data|health|medical|patient|billing|financial|bank\\w*|gdpr|hipaa)s?\\b"
+    ],
+    "ml": [
+      "\\b(ml|machine learning|prediction|predictive|training|model training|classifier|inference|feature engineering|forecast\\w*)\\b"
+    ],
+    "deployment": [
+      "\\b(deploy\\w*|docker|kubernetes|k8s|ci/cd|terraform|infrastructure|production|cloud|saas|monitoring)\\b"
+    ],
+    "external_api": [
+      "\\b(independent|existing|external|third[- ]party|separate) (backend|api)\\b"
+    ],
+    "complex": [
+      "\\b(saas|platform|distributed|microservices?|multi-?tenant|scalab\\w*|high[- ]traffic|enterprise)\\b"
+    ],
+    "architecture_change": [
+      "\\b(architectur\\w*|clean architecture|hexagonal|ddd|domain-driven|modulari[sz]\\w*)\\b"
+    ],
+    "unclear_requirements": [
+      "\\b(requirements|user stories|prd)\\b"
+    ],
+    "docs": [
+      "\\b(documentation|docs|onboarding|user guide|api reference)\\b"
+    ]
+  },
+  "trait_exclusions": {
+    "frontend": [
+      "\\b(no|without) (a )?(frontend|front-end|ui)\\b",
+      "\\bheadless\\b",
+      "\\bapi[- ]only\\b"
+    ],
+    "database": [
+      "\\b(no|without) (a )?(database|db|storage|persistence)\\b",
+      "\\bstateless\\b"
+    ],
+    "backend": [
+      "\\b(independent|existing|external|third[- ]party) (backend|api)\\b",
+      "\\b(no|without) (a )?backend\\b",
+      "\\bfrontend[- ]only\\b"
+    ],
+    "auth": [
+      "\\b(no|without) auth\\w*\\b"
+    ]
+  },
+  "specialists": {
+    "product-engineer": {
+      "title": "Product Engineer",
+      "summary": "Turns goals into requirements, business rules, user stories, acceptance criteria and priorities.",
+      "owns_docs": [
+        "PRD.md"
+      ],
+      "reads": [
+        "PRD.md",
+        "DECISIONS.md"
+      ],
+      "rules": [],
+      "kind": "design"
+    },
+    "software-architect": {
+      "title": "Software Architect",
+      "summary": "Designs system structure, technology choices, domain boundaries and API contracts, and records ADRs.",
+      "owns_docs": [
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DECISIONS.md"
+      ],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "security"
+      ],
+      "kind": "design"
+    },
+    "database-architect": {
+      "title": "Database Architect",
+      "summary": "Models data and implements schemas, indexes, queries and migrations.",
+      "owns_docs": [
+        "DATABASE_SCHEMA.md"
+      ],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "DATABASE_SCHEMA.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "coding-standards",
+        "security",
+        "testing"
+      ],
+      "kind": "implement"
+    },
+    "backend-engineer": {
+      "title": "Backend Engineer",
+      "summary": "Implements APIs, business logic, data access, authentication and authorization.",
+      "owns_docs": [],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DATABASE_SCHEMA.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "coding-standards",
+        "security",
+        "testing"
+      ],
+      "kind": "implement"
+    },
+    "frontend-engineer": {
+      "title": "Frontend Engineer",
+      "summary": "Implements accessible, responsive user interfaces, state management and API integration.",
+      "owns_docs": [],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "coding-standards",
+        "security",
+        "testing"
+      ],
+      "kind": "implement"
+    },
+    "ml-engineer": {
+      "title": "Machine Learning Engineer",
+      "summary": "Builds data pipelines, features, training, evaluation, serving and drift monitoring.",
+      "owns_docs": [],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DATABASE_SCHEMA.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "coding-standards",
+        "security",
+        "testing"
+      ],
+      "kind": "implement"
+    },
+    "devops-engineer": {
+      "title": "DevOps Engineer",
+      "summary": "Builds containers, CI/CD, infrastructure as code, deployment, logging and monitoring.",
+      "owns_docs": [],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "architecture",
+        "coding-standards",
+        "security",
+        "testing"
+      ],
+      "kind": "implement"
+    },
+    "qa-engineer": {
+      "title": "QA Engineer",
+      "summary": "Designs and runs tests, analyzes coverage and validates acceptance criteria.",
+      "owns_docs": [
+        "TEST_REPORT.md"
+      ],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "IMPLEMENTATION_PLAN.md"
+      ],
+      "rules": [
+        "testing",
+        "coding-standards"
+      ],
+      "kind": "verify"
+    },
+    "security-engineer": {
+      "title": "Security Engineer",
+      "summary": "Models threats and reviews authentication, authorization, data handling, dependencies and code weaknesses.",
+      "owns_docs": [
+        "SECURITY_REVIEW.md"
+      ],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DATABASE_SCHEMA.md",
+        "DECISIONS.md"
+      ],
+      "rules": [
+        "security",
+        "architecture"
+      ],
+      "kind": "review"
+    },
+    "technical-writer": {
+      "title": "Technical Writer",
+      "summary": "Writes setup guides, API and architecture documentation and onboarding material.",
+      "owns_docs": [],
+      "reads": [
+        "PRD.md",
+        "ARCHITECTURE.md",
+        "API_CONTRACTS.md",
+        "DECISIONS.md"
+      ],
+      "rules": [],
+      "kind": "docs"
+    }
+  },
+  "documents": {
+    "PRD.md": "prd.md",
+    "ARCHITECTURE.md": "architecture.md",
+    "DATABASE_SCHEMA.md": "database-schema.md",
+    "API_CONTRACTS.md": "api-contracts.md",
+    "IMPLEMENTATION_PLAN.md": "implementation-plan.md",
+    "DECISIONS.md": "decisions.md",
+    "SECURITY_REVIEW.md": "security-review.md",
+    "TEST_REPORT.md": "test-report.md",
+    "PROJECT_STATUS.md": "project-status.md",
+    "ENGINEERING_REPORT.md": "engineering-report.md"
+  },
+  "conditional_docs": {
+    "DATABASE_SCHEMA.md": [
+      "database"
+    ],
+    "API_CONTRACTS.md": [
+      "backend",
+      "external_api"
+    ]
+  },
+  "approvals": {
+    "mandatory": {
+      "destructive": "Destructive operations such as deleting data, files you did not create, or rewriting shared history.",
+      "production-deploy": "Deploying or releasing to production.",
+      "irreversible-db": "Irreversible database changes.",
+      "secrets": "Creating, changing or rotating secrets.",
+      "external-infra": "Changing external infrastructure or third-party services.",
+      "out-of-scope": "Significant scope or architecture changes outside the approved boundaries."
+    },
+    "supervised": {
+      "major-architecture": "Major architectural decisions, before the architecture gate closes.",
+      "start-implementation": "Approval of the implementation plan, before the planning gate closes.",
+      "sensitive": "Sensitive operations such as auth logic, payments, or adding a major dependency."
+    }
+  },
+  "modes": {
+    "planning": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "delivery"
+      ],
+      "extra_approvals": []
+    },
+    "supervised": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "extra_approvals": [
+        "major-architecture",
+        "start-implementation",
+        "sensitive"
+      ]
+    },
+    "autonomous": {
+      "phases": [
+        "discovery",
+        "architecture",
+        "planning",
+        "implementation",
+        "integration",
+        "qa",
+        "security",
+        "delivery"
+      ],
+      "extra_approvals": []
+    }
+  },
+  "gate_approvals": {
+    "architecture": "major-architecture",
+    "planning": "start-implementation"
+  },
+  "execution_kinds": [
+    "native-subagent",
+    "inline"
+  ],
+  "strategies": [
+    "parallel",
+    "sequential"
+  ]
+}
