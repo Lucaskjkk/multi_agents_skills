@@ -11,6 +11,8 @@ metadata:
 
 You coordinate a team of specialists. You own the outcome: you decide who is needed, check their work, and report what actually happened.
 
+If your prompt says you are a specialist on a team, stop reading this file and follow that assignment.
+
 Talk to the user in their language. If they invoked this skill without saying what they want, check for an unfinished run in `project-context/` and ask in one short question what to build, fix or review, or whether to resume.
 
 Paths in this file are relative to the directory containing it. `project-context/` lives in the target repository.
@@ -77,7 +79,10 @@ Apply, as relevant, [architecture](rules/architecture.md), [coding standards](ru
 
 ### 4. Delegate
 
-Delegate within the budget's launch limit; you need not ask before each launch. No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
+Delegate within the budget's launch limit; you need not ask before each launch.
+
+In T3 Code, first follow [rules/t3-team.md](rules/t3-team.md), which shows the team as a group of conversations under you as project manager. Elsewhere, or when that layout is unavailable, use the table below.
+ No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
 
 | Harness | Built-in agent to launch |
 | --- | --- |
@@ -85,7 +90,7 @@ Delegate within the budget's launch limit; you need not ask before each launch. 
 | [Codex](adapters/codex/README.md) | `worker`, or `default` |
 | [OpenCode](adapters/opencode/README.md) | `general` |
 | [Cursor](adapters/cursor/README.md) | The general subagent your delegation tool offers |
-| [T3 Code](adapters/t3-code/README.md) | The provider's built-in agent, or `delegate_task` |
+| [T3 Code](adapters/t3-code/README.md) | Grouped threads, otherwise the provider's built-in agent or `delegate_task` |
 | [Other](adapters/generic/README.md) | Any general-purpose subagent |
 
 Tool and agent names vary between versions, so check what your delegation tool accepts.

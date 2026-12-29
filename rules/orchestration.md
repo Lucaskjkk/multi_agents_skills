@@ -37,7 +37,7 @@ You own any step whose specialist was not selected. Tag tasks with the risks tha
 - Run independent tasks together, up to the parallel limit, only if their owned paths do not overlap. Otherwise run them one after another.
 - Write each assignment with [templates/assignment.md](../templates/assignment.md), using absolute paths for the skill, the rules, the handoff template and the working directory.
 - Launch the subagent described in step 4 of `SKILL.md`. Record in `PROJECT_STATUS.md` either `native subagent (<id the harness returned>)` or `inline by orchestrator`.
-- Wait for every task in the group. Inspect the changed files and evidence, then accept the task or send it back.
+- Wait for every task in the group (in a T3 team group, end your turn and continue as handoffs arrive). Inspect the changed files and evidence, then accept the task or send it back.
 - Apply accepted proposed changes to shared documents and append an ADR for decision changes. Never edit earlier entries in `DECISIONS.md`.
 
 ## 5. Approvals

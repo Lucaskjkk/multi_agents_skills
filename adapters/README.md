@@ -24,4 +24,4 @@ Checked on 2026-12-29. Harnesses change quickly; recheck these before relying on
 - Codex: https://developers.openai.com/codex/subagents, https://developers.openai.com/codex/skills
 - Cursor (documented as Grok Build): https://cursor.com/docs/context/subagents, https://cursor.com/docs/context/skills
 - OpenCode: https://opencode.ai/docs/agents, https://opencode.ai/docs/skills, https://opencode.ai/docs/tools, https://opencode.ai/docs/migrate-v1, https://opencode.ai/v1/docs/agents
-- T3 Code: https://github.com/pingdotgg/t3code/tree/main/docs/user (`subagents.md`, `composer.md`, `providers-*.md`, `tools.md`)
+- T3 Code: https://github.com/pingdotgg/t3code/tree/main/docs/user (`subagents.md`, `thread-sidebar.md`, `outside-agents.md`, the MCP tool definitions in `apps/server/src/mcp/toolkits`, `composer.md`, `providers-*.md`, `tools.md`)

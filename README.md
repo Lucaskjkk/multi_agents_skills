@@ -45,7 +45,9 @@ In T3 Code, send this message ([tutorial em português](docs/TUTORIAL-T3.md)):
 Download https://github.com/Lucaskjkk/multi_agents_skills/raw/main/dist/ai-engineering-team.zip, read what's inside and install the ai-engineering-team folder in my skills. For Claude that's ~/.claude/skills, for Codex ~/.agents/skills. Don't change anything else. Tell me when you're done.
 ```
 
-Then open the command palette (`Ctrl+K` or `Cmd+K`), run **Restart agent session**, and type `/ai-engineering-team`.
+Then open the command palette (`Ctrl+K` or `Cmd+K`), run **Restart agent session** (or start a new thread on mobile), and type `/ai-engineering-team`.
+
+Turn on **Settings → Labs → Thread groups** to see the project manager and each specialist together in one group on desktop and mobile.
 
 ### Optional installer
 

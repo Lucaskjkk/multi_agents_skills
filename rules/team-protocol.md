@@ -31,7 +31,7 @@ Shared by every specialist. Read it once per session before doing assigned work.
 - If your assignment owns no path for a design or review output, put that output in the handoff `summary` or `findings`. The orchestrator merges it.
 - Do not edit `PROJECT_STATUS.md`, `logs/` or `state.json` in `project-context/`.
 - Do not delegate to other agents. Report the need to the orchestrator.
-- Do not ask the user directly when running as a subagent. Return `blocked` with the question.
+- Do not ask the user directly when running as a subagent or in a separate team thread. Return `blocked` with the question.
 
 ## Changing contracts and decisions
 
