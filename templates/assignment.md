@@ -10,6 +10,10 @@
 
 {{project-context documents and rules}}
 
+## Start from these files
+
+{{specific files and facts needed for this task}}
+
 ## Owned paths
 
 {{The only paths this task may modify, or none}}

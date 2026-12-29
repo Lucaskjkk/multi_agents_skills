@@ -791,5 +791,26 @@
     "ENGINEERING_REPORT.md",
     "PROJECT_STATUS.md",
     "BUG_REVIEW.md"
-  ]
+  ],
+  "default_budget": "balanced",
+  "budgets": {
+    "economy": {
+      "max_subagents": 0,
+      "max_parallel": 1,
+      "max_rework": 1,
+      "summary": "One agent does everything inline and writes a single short document."
+    },
+    "balanced": {
+      "max_subagents": 4,
+      "max_parallel": 2,
+      "max_rework": 1,
+      "summary": "A few subagents for the work that benefits most; short documents."
+    },
+    "full": {
+      "max_subagents": 12,
+      "max_parallel": 3,
+      "max_rework": 2,
+      "summary": "Broad delegation and complete documentation."
+    }
+  }
 }

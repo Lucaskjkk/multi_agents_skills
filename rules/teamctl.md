@@ -12,7 +12,9 @@ Commands below are `python3 <skill-root>/scripts/teamctl.py <command>`, run from
 
 ## 2. Start the run
 
-`init --request "..." --workflow W --mode M --traits a,b --strategy parallel|sequential`
+`init --request "..." --workflow W --mode M --traits a,b --strategy parallel|sequential --budget economy|balanced|full`
+
+The script enforces the launch, parallel and rework limits but still expects the standard documents. After the user agrees, raise limits with `extend-budget --subagents N --rework N --evidence "..."`.
 
 - Choose `parallel` only if the harness can run subagents concurrently in this session.
 - Override selection with `--include` or `--exclude` plus `--reason` when the project justifies it.

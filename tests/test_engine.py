@@ -279,6 +279,21 @@ class EngineTests(Base):
         self.assertIn("ADR-002", d.read_text())
         self.assertTrue(list((self.ctx / "history").iterdir()))
 
+    def test_budget_limits(self):
+        self.init("new-feature", "autonomous", "backend", "parallel", "--budget", "economy")
+        self.advance("implementation")
+        t = self.task_in("implementation")
+        start = ("start", t["id"], "--execution", "native-subagent", "--invocation", "a1")
+        self.assertIn("budget", self.cli(*start, ok=False))
+        self.cli("extend-budget", "--subagents", "1", "--evidence", "user agreed")
+        self.cli(*start)
+        self.cli("reset", t["id"], "--note", "x")
+        self.assertIn("budget", self.cli(*start, ok=False))
+        self.cli("reopen", "implementation", "--note", "fix")
+        self.assertIn("rework budget", self.cli("reopen", "implementation", "--note", "again", ok=False))
+        self.cli("extend-budget", "--rework", "1", "--evidence", "user agreed")
+        self.cli("reopen", "implementation", "--note", "again")
+
     def test_bugbot_routing(self):
         self.assertEqual(tc.route("Run bugbot on my branch changes")["workflow"], "code-review")
 

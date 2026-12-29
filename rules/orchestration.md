@@ -1,6 +1,6 @@
 # Orchestration procedure
 
-This procedure needs no scripts or extra software. Apply the tables in [orchestration-policy.md](orchestration-policy.md) yourself. If the user asks for `teamctl`, or `project-context/state.json` already exists and Python is available, follow [teamctl.md](teamctl.md) instead.
+This procedure needs no scripts or extra software. Apply the tables in [orchestration-policy.md](orchestration-policy.md) yourself, scaled by [budget.md](budget.md). If the user asks for `teamctl`, or `project-context/state.json` already exists and Python is available, follow [teamctl.md](teamctl.md) instead.
 
 ## 1. Classify
 
@@ -11,7 +11,7 @@ This procedure needs no scripts or extra software. Apply the tables in [orchestr
 ## 2. Start the run
 
 - Select specialists from the workflow's table. You may add or drop one when the project justifies it; record why. In `planning` mode keep only specialists with design work.
-- Create `project-context/` in the target repository and start `PROJECT_STATUS.md` from [its template](../templates/project-status.md). Record the request, workflow, mode, traits, team and the current git commit.
+- Create `project-context/` in the target repository and start `PROJECT_STATUS.md` from [its template](../templates/project-status.md). Record the request, workflow, mode, budget, traits, team and the current git commit.
 - Mark phases outside the workflow or mode as `skipped`, with the reason.
 - If `project-context/` exists, resume an unfinished run when the user wants that. For a new run, move the old plan, reports, status and logs to `project-context/history/<date>/` and keep requirements, architecture, schema, contracts and decisions.
 
@@ -52,7 +52,7 @@ Ask the user with the specific action, its impact and the rollback option. Recor
 
 ## 7. Rework
 
-Retry a failed task with a corrected assignment. After the attempt limit, ask the user. When a defect is found, return to implementation, fix it, and repeat the later phases and their checks. Resolve conflicts between specialists using the contracts and ADRs.
+Retry a failed task with a corrected assignment. After the attempt limit, ask the user. Each return to implementation uses one rework round from the budget. When a defect is found, return to implementation, fix it, and repeat the later phases and their checks. Resolve conflicts between specialists using the contracts and ADRs.
 
 ## 8. Deliver
 
