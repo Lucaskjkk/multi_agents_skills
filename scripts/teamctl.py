@@ -63,7 +63,7 @@ def check_inputs(workflow, mode, traits):
         raise TeamError(f"unknown traits: {', '.join(unknown)}. Known: {', '.join(POLICY['traits'])}")
 
 
-def select(workflow, traits):
+def select(workflow, traits, mode=None):
     wf = POLICY["workflows"][workflow]
     chosen, excluded = {}, {}
     for sid in POLICY["specialists"]:
@@ -81,6 +81,11 @@ def select(workflow, traits):
     if wf["needs_implementer"] and not implementers(chosen):
         raise TeamError("no implementation area identified. Inspect the repository and pass at least one of: "
                         "backend, frontend, database, ml, deployment")
+    if mode == "planning":
+        used = {t["specialist"] for t in draft_tasks(workflow, mode, traits, chosen)}
+        for sid in [x for x in chosen if x not in used]:
+            del chosen[sid]
+            excluded[sid] = "would be needed for implementation; no task in planning mode"
     return chosen, excluded
 
 
@@ -177,7 +182,7 @@ def draft_tasks(workflow, mode, traits, chosen):
         "Perform the security review" if "security-engineer" in chosen else "Perform the baseline security check",
         [ctx("SECURITY_REVIEW.md")], ["Findings are recorded with severity and evidence"])
 
-    if "technical-writer" in chosen and not review:
+    if "technical-writer" in chosen and not review and mode != "planning":
         add("delivery", "technical-writer", "docs", "Write project documentation", ["docs", "README.md"],
             ["Setup instructions were followed successfully from a clean state"])
     return tasks
@@ -374,7 +379,7 @@ def not_applicable(doc, reason):
 def cmd_init(run, a):
     traits = split(a.traits)
     check_inputs(a.workflow, a.mode, traits)
-    chosen, excluded = select(a.workflow, traits)
+    chosen, excluded = select(a.workflow, traits, a.mode)
     for sid in split(a.include):
         if sid not in POLICY["specialists"]:
             raise TeamError(f"unknown specialist '{sid}'")
@@ -450,6 +455,10 @@ def split(v):
 def cmd_plan(run, a):
     if a.file:
         new = json.loads(Path(a.file).read_text(encoding="utf-8"))
+        if isinstance(new, dict):
+            new = new.get("tasks")
+        if not isinstance(new, list) or not all(isinstance(t, dict) for t in new):
+            raise TeamError("plan file must contain a list of tasks")
         old = {t["id"]: t for t in run.s["tasks"]}
         merged = []
         for t in new:
@@ -521,6 +530,8 @@ def start_blockers(run, t):
         out.append(f"current phase is '{run.current()}', task is in '{t['phase']}'")
     out += [f"waiting for {d}" for d in t["depends_on"] if run.task(d)["status"] != "done"]
     out += [f"needs human approval for '{r}'" for r in missing_approvals(run.s, t["id"], t.get("risks", []))]
+    latest = {x["risk"]: x["decision"] for x in run.s["approvals"] if x["scope"] == t["id"]}
+    out += [f"the user denied '{r}'" for r, d in latest.items() if d == "denied" and r not in t.get("risks", [])]
     running = [x for x in run.s["tasks"] if x["status"] == "running"]
     limit = POLICY["max_parallel"] if run.s["strategy"] == "parallel" else 1
     if len(running) >= limit:
@@ -542,7 +553,7 @@ def assignment(run, t):
             "read_first": [ctx(d) for d in reads],
             "templates": {d: str(ROOT / "templates" / f) for d, f in POLICY["documents"].items() if ctx(d) in t["owns"]},
             "owned_paths": t["owns"], "acceptance": t["acceptance"],
-            "approved_risks": [x["risk"] for x in run.s["approvals"] if x["scope"] == t["id"] and x["decision"] == "approved"],
+            "approved_risks": [r for r, d in {x["risk"]: x["decision"] for x in run.s["approvals"] if x["scope"] == t["id"]}.items() if d == "approved"],
             "upstream": {d: run.task(d).get("handoff", {}).get("summary", "") for d in t["depends_on"]},
             "handoff_template": str(ROOT / "templates" / "handoff.json")}
 
@@ -840,7 +851,7 @@ def changed_files(run):
     base = run.s.get("baseline")
     files = {}
     if base:
-        diff = git(run.repo, "diff", "--name-status", "--no-renames", base) or ""
+        diff = git(run.repo, "diff", "--name-status", "--no-renames", "--relative", base) or ""
         for line in diff.splitlines():
             st, path = line.split("\t", 1)
             files[path] = {"A": "created", "M": "modified", "D": "deleted"}.get(st[0], st)
@@ -1005,7 +1016,7 @@ def main(argv=None):
         elif a.cmd == "select":
             traits = split(a.traits)
             check_inputs(a.workflow, a.mode, traits)
-            chosen, excluded = select(a.workflow, traits)
+            chosen, excluded = select(a.workflow, traits, a.mode)
             tasks = draft_tasks(a.workflow, a.mode, traits, chosen)
             validate_tasks(tasks, {"workflow": a.workflow, "mode": a.mode, "specialists": chosen})
             out = {"specialists": chosen, "excluded": excluded, "phases": active_phases(a.workflow, a.mode),
@@ -1015,7 +1026,7 @@ def main(argv=None):
             if a.cmd != "init":
                 run.load()
             out = a.fn(run, a)
-    except (TeamError, OSError, json.JSONDecodeError) as e:
+    except (TeamError, OSError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     print(json.dumps(out, indent=2))

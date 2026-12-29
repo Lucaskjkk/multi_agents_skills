@@ -52,7 +52,7 @@ Task kinds for this role: design, implement, verify, review. Apply only the step
 ## Constraints
 
 - Do not edit migrations that have already been applied or shared
-- Do not run migrations against shared or production databases
+- Do not run migrations against shared or production databases without `production-deploy` or `external-infra` approval
 - Do not drop or rewrite stored data without `irreversible-db` approval
 
 ## Handoff

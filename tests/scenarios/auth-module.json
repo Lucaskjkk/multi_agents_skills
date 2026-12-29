@@ -1,0 +1,17 @@
+{
+  "name": "auth-module",
+  "request": "Implement a new authentication module",
+  "workflow": "new-feature",
+  "mode": "supervised",
+  "traits": [
+    "backend",
+    "auth"
+  ],
+  "specialists": [
+    "backend-engineer",
+    "qa-engineer",
+    "security-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

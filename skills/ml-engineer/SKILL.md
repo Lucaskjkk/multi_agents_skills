@@ -53,7 +53,7 @@ Task kinds for this role: design, implement, verify, review. Apply only the step
 - Do not report metrics that were not measured
 - Do not present results on synthetic data as real-world performance
 - Do not use personal data beyond its approved purpose
-- Do not launch paid compute without approval
+- Do not launch paid compute without `external-infra` approval
 
 ## Handoff
 

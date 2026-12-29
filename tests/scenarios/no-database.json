@@ -1,0 +1,17 @@
+{
+  "name": "no-database",
+  "request": "Build a stateless CLI tool for converting units",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "backend"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "backend-engineer",
+    "qa-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

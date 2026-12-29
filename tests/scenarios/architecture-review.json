@@ -1,0 +1,15 @@
+{
+  "name": "architecture-review",
+  "request": "Review the architecture and identify technical risks",
+  "workflow": "code-review",
+  "mode": "supervised",
+  "traits": [
+    "architecture_change"
+  ],
+  "specialists": [
+    "software-architect",
+    "qa-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

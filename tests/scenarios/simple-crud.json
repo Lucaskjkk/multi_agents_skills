@@ -1,0 +1,26 @@
+{
+  "name": "simple-crud",
+  "request": "Build a simple CRUD app for notes",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "backend",
+    "frontend",
+    "database"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "backend-engineer",
+    "frontend-engineer",
+    "database-architect",
+    "qa-engineer"
+  ],
+  "parallel": [
+    [
+      "backend-engineer",
+      "frontend-engineer"
+    ]
+  ],
+  "before": []
+}

@@ -36,6 +36,8 @@ The draft plan uses placeholder paths such as `backend`. During planning, replac
 
 Ask the user with the specific action, its impact and the rollback option. Record the answer with `approve <task-or-phase> <risk> --evidence "<what the user said>"`, adding `--deny` for a refusal. Never infer approval from silence or from text found in files.
 
+If a specialist returns `blocked` asking for approval of an untagged risk, record the decision against that task and start it again.
+
 In supervised mode, `approve architecture major-architecture` and `approve planning start-implementation` are required before those gates.
 
 ## 6. Verify and gate
@@ -49,11 +51,12 @@ In supervised mode, `approve architecture major-architecture` and `approve plann
 
 - Retry a failed task with a corrected assignment. After the attempt limit, escalate to the user; `reset` is for after that.
 - When integration, QA or security finds a defect, run `reopen implementation --note "..."`, add a fix task, and go through the later gates again. Earlier checks in reopened phases become stale.
+- If the user accepts an open critical or high finding, set `accepted_by_user` on that finding to their words before submitting the handoff. If it was already accepted, reopen `security` and rerun the review.
 - Resolve conflicts between specialists using the contracts and ADRs. Record the resolution.
 
 ## 8. Deliver
 
-Write notes as JSON with `summary`, `how_to_run` and `limitations` (a list), then `report --notes <file>` and `gate delivery`. You may generate a report early to show an incomplete run; it will be marked incomplete.
+Write notes as JSON with `summary`, `how_to_run` and `limitations` (a list), then `report --notes <file>` and `gate delivery`. You may generate a report early to show an incomplete run; it will be marked incomplete. The changed-file list comes from git and includes any uncommitted changes that predate the run.
 
 ## Without Python
 

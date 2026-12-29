@@ -1,0 +1,17 @@
+{
+  "name": "ml-pipeline",
+  "request": "Build an ML pipeline for vehicle failure prediction",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "ml"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "ml-engineer",
+    "qa-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

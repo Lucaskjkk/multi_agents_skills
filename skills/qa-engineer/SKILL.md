@@ -22,7 +22,7 @@ Task kinds for this role: design, implement, verify, review. Apply only the step
 ## Inputs
 
 - An assignment from the orchestrator
-- Acceptance criteria
+- Acceptance criteria to verify
 - The integrated code and its test commands
 
 ## Execution
