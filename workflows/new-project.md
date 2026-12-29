@@ -10,7 +10,7 @@
 4. **Implementation.** Build against the contracts. Run independent modules in parallel when supported.
 5. **Integration.** Assemble modules, apply migrations to a disposable database, and exercise one path end to end.
 6. **QA.** Run the full suite and validate every acceptance criterion.
-7. **Bug review.** Run Bugbot, or the bug-hunter fallback, on the changes. See [bug-review.md](../rules/bug-review.md).
+7. **Bugbot.** Have the bugbot specialist review the changes for bugs. See [bug-review.md](../rules/bug-review.md).
 8. **Security.** Review the delivered system.
 9. **Delivery.** Provide setup instructions that were actually tried.
 

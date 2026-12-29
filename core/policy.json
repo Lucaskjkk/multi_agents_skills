@@ -67,7 +67,7 @@
     },
     {
       "id": "bugbot",
-      "title": "Bug review",
+      "title": "Bugbot review",
       "docs": [
         "BUG_REVIEW.md"
       ]
@@ -131,7 +131,7 @@
           "docs",
           "complex"
         ],
-        "bug-hunter": "always"
+        "bugbot": "always"
       }
     },
     "new-feature": {
@@ -182,7 +182,7 @@
         "technical-writer": [
           "docs"
         ],
-        "bug-hunter": "always"
+        "bugbot": "always"
       }
     },
     "refactoring": {
@@ -231,7 +231,7 @@
         "technical-writer": [
           "docs"
         ],
-        "bug-hunter": "always"
+        "bugbot": "always"
       }
     },
     "debugging": {
@@ -276,7 +276,7 @@
         "technical-writer": [
           "docs"
         ],
-        "bug-hunter": "always"
+        "bugbot": "always"
       }
     },
     "code-review": {
@@ -325,7 +325,7 @@
         "technical-writer": [
           "docs"
         ],
-        "bug-hunter": "always"
+        "bugbot": "always"
       }
     }
   },
@@ -335,7 +335,8 @@
       "patterns": [
         "\\b(code|architecture|security|design|pr) review\\b",
         "^(please )?(review|audit|assess|evaluate|critique)\\b",
-        "\\breview (the|this|my|our)\\b"
+        "\\breview (the|this|my|our)\\b",
+        "\\b(bugbot|find bugs|look for bugs|hunt for bugs)\\b"
       ]
     },
     {
@@ -573,9 +574,9 @@
       ],
       "kind": "verify"
     },
-    "bug-hunter": {
-      "title": "Bug Hunter",
-      "summary": "Reviews a diff for logic bugs and regressions.",
+    "bugbot": {
+      "title": "Bugbot",
+      "summary": "Reviews changed code for logic bugs and regressions.",
       "owns_docs": [
         "BUG_REVIEW.md"
       ],

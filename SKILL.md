@@ -65,13 +65,13 @@ Determine the traits of this specific piece of work and select specialists using
 | [ml-engineer](skills/ml-engineer/SKILL.md) | Machine learning |
 | [devops-engineer](skills/devops-engineer/SKILL.md) | Build, deployment, operations |
 | [qa-engineer](skills/qa-engineer/SKILL.md) | Verification |
-| [bug-hunter](skills/bug-hunter/SKILL.md) | Bug review of the diff (Bugbot step) |
+| [bugbot](skills/bugbot/SKILL.md) | Independent bug review of the changes |
 | [security-engineer](skills/security-engineer/SKILL.md) | Threats and vulnerabilities |
 | [technical-writer](skills/technical-writer/SKILL.md) | Documentation |
 
 ### 3. Run the lifecycle
 
-Discovery, architecture, planning, implementation, integration, QA, bug review (Bugbot), security review, delivery. The workflow and mode decide which apply. For each phase, dispatch ready tasks, review their results, and close the phase through its gate.
+Discovery, architecture, planning, implementation, integration, QA, bugbot review, security review, delivery. The workflow and mode decide which apply. For each phase, dispatch ready tasks, review their results, and close the phase through its gate.
 
 Apply [architecture](rules/architecture.md), [coding standards](rules/coding-standards.md), [security](rules/security.md), [testing](rules/testing.md) and [git workflow](rules/git-workflow.md).
 

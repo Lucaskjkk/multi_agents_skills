@@ -1,21 +1,19 @@
-# Bug review step (Bugbot)
+# Bugbot step
 
-Runs after QA and before the security review, in every workflow that reaches it. The result goes in `project-context/BUG_REVIEW.md`, from [its template](../templates/bug-review.md).
+Runs after QA and before the security review, in every workflow that reaches it. It always uses the built-in [bugbot skill](../skills/bugbot/SKILL.md), on every harness, and needs no external review service. The result goes in `project-context/BUG_REVIEW.md`, from [its template](../templates/bug-review.md).
 
-## Choose the reviewer
+## Run it
 
-1. **Bugbot.** Bugbot is the code reviewer from Cursor (Grok Build). If this session offers the `review-bugbot` skill or a `bugbot` subagent, use it on the changes since the starting commit. Bugbot can be billed per review, so use it when the user asked for it or agreed. You can ask once, when you announce the team.
-2. **Fallback.** In every other case, including Claude Code, Codex and OpenCode, delegate to a fresh subagent that did not write the code and have it follow the [bug-hunter skill](../skills/bug-hunter/SKILL.md).
+- Delegate to a fresh subagent that did not write the code. Use the harness's general-purpose agent even if the harness has its own agent named `bugbot`.
+- Give it the starting commit of the run as the base. For a code review, use the range the user named, or the branch's changes against the default branch. Without git, list the files to inspect.
+- For a large change, split the review by area across parallel subagents and merge their findings into one report yourself.
 
-Record which reviewer actually ran. Never label a fallback review as Bugbot. Do not open pull requests, post comments or enable Bugbot on a repository just to run this step.
+## Bugbot-only requests
 
-## Scope
-
-Review the changes made in this run. For a code review, use the range the user named. If a review covers a whole codebase with no diff, use the fallback on the requested area.
+When the user asks only for a bug review, such as "run bugbot on this branch", use the `code-review` workflow with `bugbot` as the only specialist. Keep `PRD.md` and `IMPLEMENTATION_PLAN.md` to a few lines, mark the other phases `skipped`, and answer with the findings. With `teamctl`, exclude the other specialists and handle the remaining phases briefly.
 
 ## Handle findings
 
-- When Bugbot ran, copy its findings into `BUG_REVIEW.md` and map them to the usual severities. With `teamctl`, record the task as a native subagent run and submit the findings in the handoff.
 - Check each finding against the code. Dismiss false positives and note why.
 - Fix confirmed critical and high bugs by returning to implementation, then repeat integration, QA and this review. Fix or track lower ones.
 - In the code-review workflow, findings are the output and nothing is fixed.

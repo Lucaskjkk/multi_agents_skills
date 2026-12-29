@@ -52,7 +52,7 @@ In supervised mode, `approve architecture major-architecture` and `approve plann
 ## 7. Failures and rework
 
 - Retry a failed task with a corrected assignment. After the attempt limit, escalate to the user; `reset` is for after that.
-- When integration, QA, bug review or security finds a defect, run `reopen implementation --note "..."`, add a fix task, and go through the later gates again. Earlier checks in reopened phases become stale.
+- When integration, QA, bugbot or security finds a defect, run `reopen implementation --note "..."`, add a fix task, and go through the later gates again. Earlier checks in reopened phases become stale.
 - If the user accepts an open critical or high finding, set `accepted_by_user` on that finding to their words before submitting the handoff. If it was already accepted, reopen that phase and rerun the review.
 - Resolve conflicts between specialists using the contracts and ADRs. Record the resolution.
 

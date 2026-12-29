@@ -171,14 +171,14 @@ def draft_tasks(workflow, mode, traits, chosen):
 
     if review:
         for sid in chosen:
-            if sid not in ("security-engineer", "bug-hunter"):
+            if sid not in ("security-engineer", "bugbot"):
                 add("qa", sid, "review", f"Review from the {POLICY['specialists'][sid]['title']} perspective", [],
                     ["Findings cite evidence and severity"])
     else:
         add("qa", pick("qa-engineer"), "verify", "Run verification and validate acceptance criteria",
             [ctx("TEST_REPORT.md"), "tests"], ["Every acceptance criterion has a recorded result"])
 
-    add("bugbot", pick("bug-hunter"), "review", "Review the changes for bugs and regressions",
+    add("bugbot", pick("bugbot"), "review", "Review the changes for bugs and regressions",
         [ctx("BUG_REVIEW.md")], ["The changes were reviewed and confirmed bugs are recorded"])
 
     add("security", pick("security-engineer"), "review",

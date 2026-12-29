@@ -52,7 +52,7 @@ Phases: discovery, architecture, planning, implementation, integration, qa, bugb
 | ml-engineer | any of ml |
 | devops-engineer | any of deployment |
 | qa-engineer | always |
-| bug-hunter | always |
+| bugbot | always |
 | security-engineer | any of auth, multi_tenant, sensitive_data, deployment |
 | technical-writer | any of docs, complex |
 
@@ -70,7 +70,7 @@ Phases: discovery, architecture, planning, implementation, integration, qa, bugb
 | ml-engineer | any of ml |
 | devops-engineer | any of deployment |
 | qa-engineer | always |
-| bug-hunter | always |
+| bugbot | always |
 | security-engineer | any of auth, multi_tenant, sensitive_data |
 | technical-writer | any of docs |
 
@@ -88,7 +88,7 @@ Phases: discovery, architecture, planning, implementation, integration, qa, bugb
 | ml-engineer | any of ml |
 | devops-engineer | any of deployment |
 | qa-engineer | always |
-| bug-hunter | always |
+| bugbot | always |
 | security-engineer | any of auth, multi_tenant, sensitive_data |
 | technical-writer | any of docs |
 
@@ -106,7 +106,7 @@ Phases: discovery, planning, implementation, integration, qa, bugbot, security, 
 | ml-engineer | any of ml |
 | devops-engineer | any of deployment |
 | qa-engineer | always |
-| bug-hunter | always |
+| bugbot | always |
 | security-engineer | any of auth, multi_tenant, sensitive_data |
 | technical-writer | any of docs |
 
@@ -124,7 +124,7 @@ Phases: discovery, planning, qa, bugbot, security, delivery
 | ml-engineer | any of ml |
 | devops-engineer | any of deployment |
 | qa-engineer | always |
-| bug-hunter | always |
+| bugbot | always |
 | security-engineer | any of auth, multi_tenant, sensitive_data, backend, deployment |
 | technical-writer | any of docs |
 
@@ -140,7 +140,7 @@ Phases: discovery, planning, qa, bugbot, security, delivery
 | ml-engineer | design, implement, verify, review | - |
 | devops-engineer | design, implement, verify, review | - |
 | qa-engineer | design, implement, verify, review | TEST_REPORT.md |
-| bug-hunter | review | BUG_REVIEW.md |
+| bugbot | review | BUG_REVIEW.md |
 | security-engineer | design, review | SECURITY_REVIEW.md |
 | technical-writer | docs, review | - |
 

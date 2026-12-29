@@ -4,7 +4,7 @@ Document status: pending
 
 ## Reviewer
 
-{{Bugbot, or "bug-hunter fallback" and why Bugbot was not used}}
+{{bugbot specialist and how it ran: native subagent id or inline}}
 
 ## Scope
 

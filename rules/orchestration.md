@@ -25,7 +25,7 @@ Give every task an id, one owner, a phase, a kind, dependencies, owned paths and
 4. Implementation: one or more tasks per implementer. DevOps follows the code it packages. In a refactoring, QA first captures current behavior with tests.
 5. Integration: you assemble the work.
 6. QA: QA engineer verifies. In a code review, each selected specialist reviews its concern here.
-7. Bug review: follow [bug-review.md](bug-review.md).
+7. Bugbot: follow [bug-review.md](bug-review.md).
 8. Security: security engineer reviews.
 9. Delivery: technical writer documents, then you write the report.
 
@@ -48,7 +48,7 @@ Ask the user with the specific action, its impact and the rollback option. Recor
 
 - Run test, lint and build commands yourself. Save output under `project-context/logs/` and record the command and exit code. Label manual checks as manual, and mark checks that could not run as `not-run` with the reason.
 - Fill documents from `templates/`, remove placeholders, keep the `##` headings and set `Document status: ready`. For a document that does not apply, write `Document status: not-applicable - <reason>`.
-- Mark a phase `passed` only when its tasks are accepted, its documents are complete, its approvals are recorded and no check is failing. Integration and QA need at least one passing check when code changed. Outside code review, an open critical or high finding blocks the bug review and security gates unless the user accepts it.
+- Mark a phase `passed` only when its tasks are accepted, its documents are complete, its approvals are recorded and no check is failing. Integration and QA need at least one passing check when code changed. Outside code review, an open critical or high finding blocks the bugbot and security gates unless the user accepts it.
 
 ## 7. Rework
 

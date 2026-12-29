@@ -4,7 +4,7 @@ Document status: ready
 
 ## Reviewer
 
-bug-hunter fallback. Bugbot was not available.
+bugbot specialist, run inline.
 
 ## Scope
 

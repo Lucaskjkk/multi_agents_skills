@@ -4,12 +4,12 @@ Speak normally. If your harness does not pick up the skill, name it: `/ai-engine
 
 | You say | Workflow | Mode | Likely team |
 | --- | --- | --- | --- |
-| Start a new project: fleet management platform. | new-project | supervised | product, architect, backend, frontend, database, QA, bug hunter, writer |
+| Start a new project: fleet management platform. | new-project | supervised | product, architect, backend, frontend, database, QA, bugbot, writer |
 | Design the architecture for a multi-tenant SaaS. | new-project | planning | product, architect, database, security |
-| Implement a new authentication module. | new-feature | supervised | backend, QA, bug hunter, security |
-| Review the architecture and identify technical risks. | code-review | supervised | architect, QA, bug hunter |
-| Refactor this application following Clean Architecture. | refactoring | supervised | architect, QA, bug hunter, and the owners of the affected code |
-| Build an ML pipeline for vehicle failure prediction. | new-project | supervised | product, architect, ML, QA, bug hunter |
+| Implement a new authentication module. | new-feature | supervised | backend, QA, bugbot, security |
+| Review the architecture and identify technical risks. | code-review | supervised | architect, QA, bugbot |
+| Refactor this application following Clean Architecture. | refactoring | supervised | architect, QA, bugbot, and the owners of the affected code |
+| Build an ML pipeline for vehicle failure prediction. | new-project | supervised | product, architect, ML, QA, bugbot |
 
 The orchestrator adjusts the team after inspecting your repository.
 
@@ -18,6 +18,7 @@ The orchestrator adjusts the team after inspecting your repository.
 - "Use autonomous mode. Build a CLI that converts CSV to JSON."
 - "Plan only; don't touch the code. Add CSV export to the reports page."
 - "I approve the architecture. Go ahead."
+- "Run bugbot on my branch changes." (only the bug review)
 - "Resume the run in project-context."
 - "Do this sequentially without subagents."
 
