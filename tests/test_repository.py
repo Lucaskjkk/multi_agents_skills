@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import tempfile
+import zipfile
 import unittest
 from pathlib import Path
 
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.dont_write_bytecode = True
 import install  # noqa: E402
+import package  # noqa: E402
 import teamctl as tc  # noqa: E402
 
 P = tc.POLICY
@@ -166,3 +168,16 @@ class SampleTests(unittest.TestCase):
         import hashlib
         for c in run.s["checks"]:
             self.assertEqual(hashlib.sha256((run.dir / c["log"]).read_bytes()).hexdigest(), c["sha256"])
+
+
+class PackageTests(unittest.TestCase):
+    def test_zip_is_current_and_installable(self):
+        with zipfile.ZipFile(package.OUTPUT) as z, tempfile.TemporaryDirectory() as t:
+            self.assertTrue({n: z.read(n) for n in z.namelist()} == package.contents(),
+                            "ZIP is stale; run python3 scripts/package.py")
+            z.extractall(t)
+            script = Path(t) / install.NAME / "scripts" / "install.py"
+            import subprocess
+            subprocess.run([sys.executable, str(script), "install", "--harness", "codex", "--target", t],
+                           check=True, capture_output=True)
+            self.assertTrue((Path(t) / ".agents" / "skills" / install.NAME / "SKILL.md").exists())

@@ -37,9 +37,15 @@ flowchart LR
 
 Requires Python 3.9 or newer for the installer and control script.
 
+### Download the ZIP
+
+**[Download ai-engineering-team.zip](https://github.com/Lucaskjkk/multi_agents_skills/raw/main/dist/ai-engineering-team.zip)**
+
+Extract it and open a terminal in the `ai-engineering-team` folder. You can also `git clone https://github.com/Lucaskjkk/multi_agents_skills.git`.
+
+### Run the installer
+
 ```bash
-git clone https://github.com/Lucaskjkk/multi_agents_skills.git
-cd multi_agents_skills
 
 # One project
 python3 scripts/install.py install --harness claude-code --target /path/to/project
@@ -52,7 +58,7 @@ python3 scripts/install.py install --harness codex --scope user
 
 Cursor and OpenCode also read `.claude/skills/`, so installing for several harnesses can list the skill more than once.
 
-To install by hand, copy `SKILL.md`, `LICENSE`, `core`, `scripts`, `skills`, `workflows`, `rules`, `templates` and `adapters` into a folder named `ai-engineering-team` inside your harness's skills directory.
+To install by hand, put the extracted `ai-engineering-team` folder inside your harness's skills directory, such as `.claude/skills/` or `.agents/skills/`. Keep the folder name. From a git checkout, copy `SKILL.md`, `LICENSE`, `core`, `scripts`, `skills`, `workflows`, `rules`, `templates` and `adapters` into a folder with that name.
 
 ## Usage
 
@@ -77,6 +83,7 @@ Every mode requires human approval for destructive operations, production deploy
 | `core/`, `scripts/` | Policy, control script, installer |
 | `templates/` | Document, ADR, assignment and handoff templates |
 | `adapters/` | Harness setup, limitations and generated subagents |
+| `dist/` | Downloadable ZIP |
 | `examples/` | Usage and a completed sample run |
 | `tests/` | Validation suite and scenarios |
 | `docs/` | [Design](docs/DESIGN.md), [extending](docs/EXTENDING.md), [audit](docs/AUDIT.md) |
@@ -87,7 +94,7 @@ Every mode requires human approval for destructive operations, production deploy
 python3 -m unittest discover -s tests
 ```
 
-After changing `core/policy.json`, run `python3 scripts/install.py generate`.
+After changing `core/policy.json`, run `python3 scripts/install.py generate`. After any change to packaged files, rebuild the ZIP with `python3 scripts/package.py`.
 
 ## Limitations
 
