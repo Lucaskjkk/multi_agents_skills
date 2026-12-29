@@ -1,0 +1,38 @@
+{
+  "name": "multi-tenant-saas",
+  "request": "Build a multi-tenant SaaS for invoicing",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "backend",
+    "frontend",
+    "database",
+    "auth",
+    "multi_tenant",
+    "deployment",
+    "complex"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "backend-engineer",
+    "frontend-engineer",
+    "database-architect",
+    "qa-engineer",
+    "security-engineer",
+    "devops-engineer",
+    "technical-writer"
+  ],
+  "parallel": [
+    [
+      "backend-engineer",
+      "frontend-engineer"
+    ]
+  ],
+  "before": [
+    [
+      "backend-engineer",
+      "devops-engineer"
+    ]
+  ]
+}

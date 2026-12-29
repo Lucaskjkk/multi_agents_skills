@@ -1,0 +1,24 @@
+{
+  "name": "architecture-design",
+  "request": "Design the architecture for a multi-tenant SaaS",
+  "workflow": "new-project",
+  "mode": "planning",
+  "traits": [
+    "backend",
+    "frontend",
+    "database",
+    "auth",
+    "multi_tenant",
+    "deployment",
+    "complex",
+    "architecture_change"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "database-architect",
+    "security-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

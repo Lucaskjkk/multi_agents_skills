@@ -1,0 +1,15 @@
+{
+  "name": "bug-investigation",
+  "request": "Investigate why the checkout page crashes",
+  "workflow": "debugging",
+  "mode": "supervised",
+  "traits": [
+    "frontend"
+  ],
+  "specialists": [
+    "frontend-engineer",
+    "qa-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "no-frontend",
+  "request": "Build an inventory API with a database and no frontend",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "backend",
+    "database"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "backend-engineer",
+    "database-architect",
+    "qa-engineer"
+  ],
+  "parallel": [
+    [
+      "backend-engineer",
+      "database-architect"
+    ]
+  ],
+  "before": []
+}

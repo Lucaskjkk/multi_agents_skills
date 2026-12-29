@@ -1,0 +1,19 @@
+{
+  "name": "rest-api-auth",
+  "request": "Build a REST API with authentication",
+  "workflow": "new-project",
+  "mode": "supervised",
+  "traits": [
+    "backend",
+    "auth"
+  ],
+  "specialists": [
+    "product-engineer",
+    "software-architect",
+    "backend-engineer",
+    "qa-engineer",
+    "security-engineer"
+  ],
+  "parallel": [],
+  "before": []
+}
