@@ -21,7 +21,8 @@
     "qa-engineer",
     "security-engineer",
     "devops-engineer",
-    "technical-writer"
+    "technical-writer",
+    "bugbot"
   ],
   "parallel": [
     [

@@ -10,8 +10,9 @@
 4. **Implementation.** First capture current behavior with characterization tests. Then restructure step by step, running tests after each.
 5. **Integration.** Confirm public interfaces and runtime behavior are unchanged.
 6. **QA.** Run the characterization and regression suites.
-7. **Security.** Confirm that authorization checks and validation survived the move.
-8. **Delivery.** Describe the new structure and anything left for later.
+7. **Bugbot.** Have the bugbot specialist review the changes for bugs. See [bug-review.md](../rules/bug-review.md).
+8. **Security.** Confirm that authorization checks and validation survived the move.
+9. **Delivery.** Describe the new structure and anything left for later.
 
 ## Watch for
 

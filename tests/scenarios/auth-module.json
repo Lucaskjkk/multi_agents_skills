@@ -10,7 +10,8 @@
   "specialists": [
     "backend-engineer",
     "qa-engineer",
-    "security-engineer"
+    "security-engineer",
+    "bugbot"
   ],
   "parallel": [],
   "before": []

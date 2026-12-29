@@ -22,6 +22,8 @@ Digite `/`, escolha `ai-engineering-team` e diga o que você quer:
 
 O time divide o trabalho entre os agentes necessários e pede sua aprovação antes das etapas importantes. Se quiser só o planejamento, peça "só planeja". Se quiser que ele execute sem parar nessas etapas, peça "modo autônomo". Ações arriscadas, como publicar em produção ou apagar dados, sempre pedem aprovação.
 
+Antes de entregar, o revisor bugbot do próprio time procura bugs no código alterado. Ele já vem na skill e não precisa de outro serviço. Para rodar só essa revisão, peça: `/ai-engineering-team roda o bugbot nas mudanças desta branch`.
+
 O plano e o relatório final ficam na pasta `project-context` do seu projeto.
 
 Se o comando não aparecer no `/`, digite `$ai-engineering-team` ou abra uma conversa nova.

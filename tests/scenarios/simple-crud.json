@@ -14,7 +14,8 @@
     "backend-engineer",
     "frontend-engineer",
     "database-architect",
-    "qa-engineer"
+    "qa-engineer",
+    "bugbot"
   ],
   "parallel": [
     [

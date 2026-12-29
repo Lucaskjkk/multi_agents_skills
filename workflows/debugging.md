@@ -9,7 +9,8 @@
 3. **Implementation.** Add a regression test that fails, then make the smallest fix for the root cause. Look for the same defect elsewhere.
 4. **Integration.** Repeat the original reproduction.
 5. **QA.** Run the regression test and surrounding suite.
-6. **Security.** Check whether the defect or fix has security impact.
-7. **Delivery.** Report root cause, evidence, fix and prevention.
+6. **Bugbot.** Have the bugbot specialist review the changes for bugs. See [bug-review.md](../rules/bug-review.md).
+7. **Security.** Check whether the defect or fix has security impact.
+8. **Delivery.** Report root cause, evidence, fix and prevention.
 
 If the defect cannot be reproduced, report what was tried and stop before changing code.

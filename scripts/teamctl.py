@@ -171,12 +171,15 @@ def draft_tasks(workflow, mode, traits, chosen):
 
     if review:
         for sid in chosen:
-            if sid != "security-engineer":
+            if sid not in ("security-engineer", "bugbot"):
                 add("qa", sid, "review", f"Review from the {POLICY['specialists'][sid]['title']} perspective", [],
                     ["Findings cite evidence and severity"])
     else:
         add("qa", pick("qa-engineer"), "verify", "Run verification and validate acceptance criteria",
             [ctx("TEST_REPORT.md"), "tests"], ["Every acceptance criterion has a recorded result"])
+
+    add("bugbot", pick("bugbot"), "review", "Review the changes for bugs and regressions",
+        [ctx("BUG_REVIEW.md")], ["The changes were reviewed and confirmed bugs are recorded"])
 
     add("security", pick("security-engineer"), "review",
         "Perform the security review" if "security-engineer" in chosen else "Perform the baseline security check",
@@ -791,7 +794,7 @@ def gate_problems(run, phase):
     if PHASE_INFO[phase].get("requires_check") and POLICY["workflows"][s["workflow"]]["writes_code"]:
         if not any(c["result"] == "passed" for c in checks):
             out.append("no passing check recorded in this phase")
-    if phase == "security" and POLICY["workflows"][s["workflow"]]["writes_code"]:
+    if phase in ("bugbot", "security") and POLICY["workflows"][s["workflow"]]["writes_code"]:
         for t in s["tasks"]:
             if t["phase"] == phase:
                 for f in t.get("handoff", {}).get("findings", []):
