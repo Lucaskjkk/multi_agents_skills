@@ -341,6 +341,7 @@ class Run:
         out += ["", "## Team", ""] + [f"- {k}: {v}" for k, v in s["specialists"].items()]
         out += ["", "## Tasks", "", "| Task | Phase | Owner | Status | Execution |", "| --- | --- | --- | --- | --- |"]
         out += [f"| {t['id']} {t['title']} | {t['phase']} | {t['specialist']} | {t['status']} | {exec_label(t)} |" for t in s["tasks"]]
+        out += ["", "## Checks", ""] + ([f"- {c['name']}: {c['result']} ({c.get('command', 'manual')})" for c in latest_checks(s)] or ["None recorded."])
         out += ["", "## Blockers", ""]
         blockers = [f"- {t['id']}: {b}" for t in s["tasks"] if t["status"] in ("blocked", "failed")
                     for b in (t.get("handoff", {}).get("blockers") or [t.get("note", t["status"])])]

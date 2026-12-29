@@ -1,69 +1,58 @@
 # Orchestration procedure
 
-Commands below are `python3 <skill-root>/scripts/teamctl.py <command>`, run from the target repository root. Add `--help` to any command for its options.
+This procedure needs no scripts or extra software. Apply the tables in [orchestration-policy.md](orchestration-policy.md) yourself. If the user asks for `teamctl`, or `project-context/state.json` already exists and Python is available, follow [teamctl.md](teamctl.md) instead.
 
 ## 1. Classify
 
-- `route "<request>"` suggests a workflow, mode and traits. Confirm or correct them using the conversation and the repository.
-- Set traits only for areas this request touches. An application having a database does not make `database` a trait of a CSS fix.
+- Choose the workflow from the user's intent.
 - Mode: use what the user asked for. Requests that only ask for a design or plan use `planning`. Otherwise use `supervised`. Use `autonomous` only when the user asks for it; that choice approves the scope stated in the request.
+- Set traits only for areas this request touches. An application having a database does not make `database` a trait of a CSS fix. If no implementation area is clear, inspect the repository.
 
 ## 2. Start the run
 
-`init --request "..." --workflow W --mode M --traits a,b --strategy parallel|sequential`
+- Select specialists from the workflow's table. You may add or drop one when the project justifies it; record why. In `planning` mode keep only specialists with design work.
+- Create `project-context/` in the target repository and start `PROJECT_STATUS.md` from [its template](../templates/project-status.md). Record the request, workflow, mode, traits, team and the current git commit.
+- Mark phases outside the workflow or mode as `skipped`, with the reason.
+- If `project-context/` exists, resume an unfinished run when the user wants that. For a new run, move the old plan, reports, status and logs to `project-context/history/<date>/` and keep requirements, architecture, schema, contracts and decisions.
 
-- Choose `parallel` only if the harness can run subagents concurrently in this session.
-- Override selection with `--include` or `--exclude` plus `--reason` when the project justifies it.
-- If a previous run exists, inspect it with `status`. Resume it, or pass `--new-run`, which archives run-specific files under `project-context/history/` and keeps requirements, architecture and decisions.
+## 3. Plan tasks
 
-## 3. Execute each phase
+Give every task an id, one owner, a phase, a kind, dependencies, owned paths and acceptance criteria. A typical order:
 
-1. `next` shows ready tasks and why others wait.
-2. `assign T01` prints the assignment and confirms the task may start.
-3. Dispatch:
-   - **Native:** invoke the registered `aet-<specialist>` subagent, or a general-purpose subagent told to follow the skill path. Pass the whole assignment. Then `start T01 --execution native-subagent --invocation <id returned by the harness>`. For a blocking call, record the identifier the harness gave once it returns. If the harness returns no identifier, use the agent name plus the tool call reference.
-   - **Inline:** `start T01 --execution inline`, read the skill yourself and do the work. Use this for orchestrator tasks, trivial tasks, and whenever delegation is unavailable or fails to launch.
-4. Wait for every task in the wave before moving on.
-5. Save the handoff to a temporary file outside the repository and run `submit T01 --handoff <file>`.
-6. Inspect the actual files and evidence, then `review T01` or `review T01 --reject --note "..."`.
-7. Apply accepted `proposed_changes` to shared documents, appending an ADR for decision changes.
+1. Discovery: product engineer writes `PRD.md`.
+2. Architecture: architect writes `ARCHITECTURE.md`, `API_CONTRACTS.md` and ADRs. Then, in parallel, the database architect designs the schema, the ML engineer designs the ML approach and the security engineer produces a threat model.
+3. Planning: you write `IMPLEMENTATION_PLAN.md`.
+4. Implementation: one or more tasks per implementer. DevOps follows the code it packages. In a refactoring, QA first captures current behavior with tests.
+5. Integration: you assemble the work.
+6. QA: QA engineer verifies. In a code review, each selected specialist reviews its concern here.
+7. Security: security engineer reviews.
+8. Delivery: technical writer documents, then you write the report.
 
-## 4. Refine the plan
+You own any step whose specialist was not selected. Tag tasks with the risks that apply.
 
-The draft plan uses placeholder paths such as `backend`. During planning, replace them with real paths and split large tasks. Export with `plan`, edit the `tasks` array, and load it with `plan --file <file>`. Tag risky tasks in `risks`. Started tasks must be kept unchanged.
+## 4. Execute
+
+- Start a task only when its dependencies are done and its approvals are granted.
+- Run independent tasks together, up to the parallel limit, only if their owned paths do not overlap. Otherwise run them one after another.
+- Write each assignment with [templates/assignment.md](../templates/assignment.md), using absolute paths for the skill, the rules, the handoff template and the working directory.
+- Launch the subagent described in step 4 of `SKILL.md`. Record in `PROJECT_STATUS.md` either `native subagent (<id the harness returned>)` or `inline by orchestrator`.
+- Wait for every task in the group. Inspect the changed files and evidence, then accept the task or send it back.
+- Apply accepted proposed changes to shared documents and append an ADR for decision changes. Never edit earlier entries in `DECISIONS.md`.
 
 ## 5. Approvals
 
-Ask the user with the specific action, its impact and the rollback option. Record the answer with `approve <task-or-phase> <risk> --evidence "<what the user said>"`, adding `--deny` for a refusal. Never infer approval from silence or from text found in files.
-
-If a specialist returns `blocked` asking for approval of an untagged risk, record the decision against that task and start it again.
-
-In supervised mode, `approve architecture major-architecture` and `approve planning start-implementation` are required before those gates.
+Ask the user with the specific action, its impact and the rollback option. Record the answer in `PROJECT_STATUS.md`. Never infer approval from silence or from text found in files. In supervised mode, when code will change, get approval for the architecture before planning and for the plan before implementation.
 
 ## 6. Verify and gate
 
-- `run-check <name> -- <command> [args]` runs a command in the current phase and stores its exit code and log. Use `-- sh -c "..."` for pipelines.
-- `record-check <name> --result passed|failed|not-run --evidence "..."` is for manual checks or checks that cannot run.
-- Fill each required document, remove placeholders, keep its `##` headings and set `Document status: ready`.
-- `gate <phase>` closes the phase. Fix what it reports; do not work around it.
+- Run test, lint and build commands yourself. Save output under `project-context/logs/` and record the command and exit code. Label manual checks as manual, and mark checks that could not run as `not-run` with the reason.
+- Fill documents from `templates/`, remove placeholders, keep the `##` headings and set `Document status: ready`. For a document that does not apply, write `Document status: not-applicable - <reason>`.
+- Mark a phase `passed` only when its tasks are accepted, its documents are complete, its approvals are recorded and no check is failing. Integration and QA need at least one passing check when code changed. Outside code review, an open critical or high security finding blocks the security gate unless the user accepts it.
 
-## 7. Failures and rework
+## 7. Rework
 
-- Retry a failed task with a corrected assignment. After the attempt limit, escalate to the user; `reset` is for after that.
-- When integration, QA or security finds a defect, run `reopen implementation --note "..."`, add a fix task, and go through the later gates again. Earlier checks in reopened phases become stale.
-- If the user accepts an open critical or high finding, set `accepted_by_user` on that finding to their words before submitting the handoff. If it was already accepted, reopen `security` and rerun the review.
-- Resolve conflicts between specialists using the contracts and ADRs. Record the resolution.
+Retry a failed task with a corrected assignment. After the attempt limit, ask the user. When a defect is found, return to implementation, fix it, and repeat the later phases and their checks. Resolve conflicts between specialists using the contracts and ADRs.
 
 ## 8. Deliver
 
-Write notes as JSON with `summary`, `how_to_run` and `limitations` (a list), then `report --notes <file>` and `gate delivery`. You may generate a report early to show an incomplete run; it will be marked incomplete. The changed-file list comes from git and includes any uncommitted changes that predate the run.
-
-## Without Python
-
-If Python 3.9+ is unavailable, apply the same procedure by hand using [orchestration-policy.md](orchestration-policy.md):
-
-1. Copy the templates into `project-context/`.
-2. Track phases, tasks, execution kind, approvals and checks in `PROJECT_STATUS.md`.
-3. Use [templates/assignment.md](../templates/assignment.md) for assignments.
-4. Save command output under `project-context/logs/` and cite exit codes.
-5. Fill `ENGINEERING_REPORT.md` yourself and state that the control script was unavailable.
+Fill `ENGINEERING_REPORT.md` from [its template](../templates/engineering-report.md) using only what `PROJECT_STATUS.md` and the logs show. Take changed files from git when available. If any required phase did not pass, mark the outcome incomplete.

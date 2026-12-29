@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from install import BUNDLE, NAME, ROOT  # noqa: E402
 
 OUTPUT = ROOT / "dist" / f"{NAME}.zip"
-CONTENTS = [*BUNDLE, "README.md", "docs", "examples"]
+CONTENTS = [*BUNDLE, "INSTALL.md"]
 
 
 def contents():

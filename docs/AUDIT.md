@@ -2,7 +2,7 @@
 
 | Requirement | Where | How it is checked |
 | --- | --- | --- |
-| Orchestrator and selective activation | `SKILL.md`, `rules/orchestration.md`, `core/policy.json` | Scenario tests |
+| Orchestrator and selective activation | `SKILL.md`, `rules/orchestration.md`, `rules/teamctl.md`, `core/policy.json` | Scenario tests |
 | Ten specialists with the required sections | `skills/` | `test_repository.py` |
 | Eight-phase lifecycle with verified gates | `core/policy.json`, `gate_problems` | Lifecycle and gate tests |
 | Engineering standards | `rules/` | Review |
@@ -22,6 +22,8 @@
 - Extra files support the control plane: `core/`, `scripts/`, `adapters/`, `tests/`, `docs/`, additional rules and templates, and `project-context/state.json`.
 
 ## Not verified
+
+- By default the agent applies the rules itself. The automated gate tests cover the optional `teamctl` path, which enforces the same policy.
 
 - The adapters were written from vendor documentation and were not run inside Claude Code, Codex, Cursor, OpenCode or T3 Code.
 - The tests do not measure how a given model follows the instructions. See [EXTENDING.md](EXTENDING.md) for behavioral evaluation.

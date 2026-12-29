@@ -61,6 +61,11 @@ class SkillTests(unittest.TestCase):
                 for s in SECTIONS:
                     self.assertIn(f"\n## {s}\n", body)
 
+    def test_default_path_needs_no_python(self):
+        main = (ROOT / "SKILL.md").read_text()
+        self.assertNotRegex(main, r"teamctl|scripts/|Python")
+        self.assertIn("rules/orchestration.md", main)
+
     def test_links_resolve_inside_bundle(self):
         files = [ROOT / "SKILL.md"] + [f for d in ("skills", "rules", "workflows", "adapters") for f in (ROOT / d).rglob("*.md")]
         for f in files:
@@ -176,6 +181,7 @@ class PackageTests(unittest.TestCase):
             self.assertTrue({n: z.read(n) for n in z.namelist()} == package.contents(),
                             "ZIP is stale; run python3 scripts/package.py")
             z.extractall(t)
+            self.assertTrue((Path(t) / install.NAME / "INSTALL.md").exists())
             script = Path(t) / install.NAME / "scripts" / "install.py"
             import subprocess
             subprocess.run([sys.executable, str(script), "install", "--harness", "codex", "--target", t],

@@ -26,4 +26,4 @@
 
 {{summaries}}
 
-Return a handoff in the format of `templates/handoff.json`.
+Do only this task and do not delegate. End your reply with a handoff in the format of {{absolute path to templates/handoff.json}}.

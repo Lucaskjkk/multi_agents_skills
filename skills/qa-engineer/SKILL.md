@@ -38,7 +38,7 @@ Task kinds for this role: design, implement, verify, review. Apply only the step
 
 - `TEST_REPORT.md`
 - New or improved tests in the owned paths
-- The list of commands the orchestrator should run through `run-check`
+- The list of commands the orchestrator should rerun to confirm the results
 
 ## Quality criteria
 
