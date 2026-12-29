@@ -29,7 +29,7 @@ Shared by every specialist. Read it once per session before doing assigned work.
 
 - Modify only your owned paths. If you need a change elsewhere, describe it under `proposed_changes`.
 - If your assignment owns no path for a design or review output, put that output in the handoff `summary` or `findings`. The orchestrator merges it.
-- Do not edit `project-context/state.json`, `PROJECT_STATUS.md` or `logs/`.
+- Do not edit `PROJECT_STATUS.md`, `logs/` or `state.json` in `project-context/`.
 - Do not delegate to other agents. Report the need to the orchestrator.
 - Do not ask the user directly when running as a subagent. Return `blocked` with the question.
 

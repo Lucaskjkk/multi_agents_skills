@@ -1,6 +1,6 @@
 # Harness adapters
 
-Skills carry instructions. Running a specialist as a separate agent is a capability of the harness. Each adapter registers one thin subagent per specialist, named `aet-<specialist>`, whose only job is to load the specialist skill named in the assignment.
+Skills carry instructions. Running a specialist as a separate agent is a capability of the harness. By default the orchestrator launches each harness's built-in general-purpose subagent, so copying the skill folder is enough. Optionally, each adapter registers one thin subagent per specialist, named `aet-<specialist>`, whose only job is to load the specialist skill named in the assignment.
 
 | Harness | Skill location | Subagent location | Format | Parallel | Per-subagent isolation |
 | --- | --- | --- | --- | --- | --- |

@@ -21,7 +21,7 @@ The orchestrator adjusts the team after inspecting your repository.
 - "Resume the run in project-context."
 - "Do this sequentially without subagents."
 
-## Trying the control script directly
+## Trying the optional control script
 
 ```bash
 python3 scripts/teamctl.py route "Build a REST API with authentication"

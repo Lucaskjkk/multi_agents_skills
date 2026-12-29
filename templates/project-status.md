@@ -2,17 +2,23 @@
 
 Document status: pending
 
+{{Request, workflow, mode, traits, starting commit}}
+
 ## Phases
 
 {{| Phase | Status | Note |}}
 
 ## Team
 
-{{Selected specialists}}
+{{Selected specialists and why}}
 
 ## Tasks
 
 {{| Task | Phase | Owner | Status | Execution |}}
+
+## Checks
+
+{{| Check | Command | Exit code | Log | or None}}
 
 ## Blockers
 

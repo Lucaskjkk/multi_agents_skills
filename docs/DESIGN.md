@@ -27,6 +27,8 @@ This document records the research done before implementation, the resulting arc
 | Checks executed through `teamctl run-check` record the real exit code and log | A gate cannot pass on an unsupported claim. Self-reported checks are labelled as such. |
 | Default mode is `supervised` | Autonomy is opt-in. |
 
+The default path was later changed so that users need neither Python nor registered subagents: the orchestrator applies the generated policy reference and launches built-in subagents. `teamctl` and the `aet-*` adapters remain optional.
+
 ## 3. Components
 
 1. **Entry skill** (`SKILL.md`): the Chief Engineer procedure.

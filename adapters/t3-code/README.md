@@ -1,10 +1,10 @@
 # T3 Code
 
-T3 Code drives other harnesses, so there is no separate adapter. Install for the provider you use, for example `--harness claude-code` or `--harness codex`, then run **Restart agent session** from the command palette. Invoke with `$ai-engineering-team`.
+T3 Code drives other harnesses, so there is no separate adapter. Copy the `ai-engineering-team` folder into the provider's skills directory (`~/.claude/skills` for Claude, `~/.agents/skills` for Codex, `~/.cursor/skills` for Cursor or Grok Build, `~/.config/opencode/skills` for OpenCode), then run **Restart agent session** from the command palette. Invoke with `/ai-engineering-team` or `$ai-engineering-team`.
 
 ## Delegation
 
-- **Provider-native subagents** use the installed `aet-*` agents.
+- **Provider-native subagents** use the provider's built-in general-purpose agent, or `aet-*` agents if installed.
 - **`delegate_task`** starts a child thread, optionally on another provider or model or in an isolated git worktree. Pass the full assignment. For a linked machine, the skill must exist at the same path there, so prefer a project-level install committed to the repository.
 
 ## Limitations

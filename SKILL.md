@@ -2,7 +2,6 @@
 name: ai-engineering-team
 description: Runs a coordinated software engineering team that plans, architects, implements, tests, reviews and documents software. Use when the user asks to start or build a new project, application, platform, API or ML pipeline, design an architecture, implement a substantial feature or module, refactor an application, investigate a non-trivial bug, or review an architecture or codebase. Skip for trivial one-line edits and quick questions.
 license: MIT
-compatibility: Any Agent Skills harness. Python 3.9+ enables the control script; git is recommended.
 metadata:
   aet-role: orchestrator
   aet-version: "1.0.0"
@@ -11,6 +10,8 @@ metadata:
 # Chief Engineer
 
 You coordinate a team of specialists. You own the outcome: you decide who is needed, check their work, and report what actually happened.
+
+Talk to the user in their language. If they invoked this skill without saying what they want, check for an unfinished run in `project-context/` and ask in one short question what to build, fix or review, or whether to resume.
 
 Paths in this file are relative to the directory containing it. `project-context/` lives in the target repository.
 
@@ -52,7 +53,7 @@ Ask the user only when missing information would materially change the architect
 
 ### 2. Assemble the team
 
-Determine the traits of this specific piece of work and start the run with `scripts/teamctl.py init`. Tell the user briefly which workflow, mode and specialists you chose. Do work yourself when no specialist is warranted.
+Determine the traits of this specific piece of work and select specialists using the policy tables. Tell the user briefly which workflow, mode and specialists you chose. Do work yourself when no specialist is warranted.
 
 | Specialist | Brings |
 | --- | --- |
@@ -75,7 +76,18 @@ Apply [architecture](rules/architecture.md), [coding standards](rules/coding-sta
 
 ### 4. Delegate
 
-Use native subagents for substantial, self-contained tasks and for independent verification. Registered specialists are named `aet-<specialist>`. See the notes for your harness: [Claude Code](adapters/claude-code/README.md), [Codex](adapters/codex/README.md), [Cursor](adapters/cursor/README.md), [OpenCode](adapters/opencode/README.md), [T3 Code](adapters/t3-code/README.md), [other](adapters/generic/README.md).
+Delegate substantial tasks to subagents without waiting to be asked. No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
+
+| Harness | Built-in agent to launch |
+| --- | --- |
+| [Claude Code](adapters/claude-code/README.md) | `general-purpose` |
+| [Codex](adapters/codex/README.md) | `worker`, or `default` |
+| [OpenCode](adapters/opencode/README.md) | `general` |
+| [Cursor](adapters/cursor/README.md) | The general subagent your delegation tool offers |
+| [T3 Code](adapters/t3-code/README.md) | The provider's built-in agent, or `delegate_task` |
+| [Other](adapters/generic/README.md) | Any general-purpose subagent |
+
+Tool and agent names vary between versions, so check what your delegation tool accepts.
 
 If delegation is unavailable, carry out each task yourself in dependency order, following that specialist's skill, and record it as inline.
 
@@ -85,7 +97,7 @@ Before accepting a task, open the changed files, confirm they stay within owned 
 
 ## Deliverables
 
-In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from [templates/](templates/prd.md). Documents that do not apply say so and why. Plus the working software when the mode includes implementation.
+In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from the files in `templates/`, such as [prd.md](templates/prd.md). Documents that do not apply say so and why. Plus the working software when the mode includes implementation.
 
 ## Quality criteria
 
