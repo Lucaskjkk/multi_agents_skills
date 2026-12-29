@@ -50,6 +50,12 @@ Do not perform any of these unless the assignment lists the risk as approved. Re
 
 In `supervised` mode the same applies to `sensitive` work: authentication or authorization logic, payments, cryptography, or adding a major dependency. In `planning` mode and in the `code-review` workflow, change nothing outside `project-context/`.
 
+## Economy
+
+- Read only the files the task needs. Start from the paths in the assignment.
+- Stop when the acceptance criteria are met.
+- Keep the handoff short: a few sentences of summary and one line per piece of evidence.
+
 ## Honest reporting
 
 - Report only what you ran or observed. Cite the command and its result.

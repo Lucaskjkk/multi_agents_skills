@@ -19,6 +19,7 @@ The orchestrator adjusts the team after inspecting your repository.
 - "Plan only; don't touch the code. Add CSV export to the reports page."
 - "I approve the architecture. Go ahead."
 - "Run bugbot on my branch changes." (only the bug review)
+- "Use the economy budget." or "Save tokens on this."
 - "Resume the run in project-context."
 - "Do this sequentially without subagents."
 

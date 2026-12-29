@@ -4,13 +4,13 @@ Runs after QA and before the security review, in every workflow that reaches it.
 
 ## Run it
 
-- Delegate to a fresh subagent that did not write the code. Use the harness's general-purpose agent even if the harness has its own agent named `bugbot`.
+- When the budget allows a launch, delegate to a fresh subagent that did not write the code. Use the harness's general-purpose agent even if the harness has its own agent named `bugbot`.
 - Give it the starting commit of the run as the base. For a code review, use the range the user named, or the branch's changes against the default branch. Without git, list the files to inspect.
-- For a large change, split the review by area across parallel subagents and merge their findings into one report yourself.
+- In the `full` budget, for a large change, split the review by area across parallel subagents and merge their findings into one report yourself.
 
 ## Bugbot-only requests
 
-When the user asks only for a bug review, such as "run bugbot on this branch", use the `code-review` workflow with `bugbot` as the only specialist. Keep `PRD.md` and `IMPLEMENTATION_PLAN.md` to a few lines, mark the other phases `skipped`, and answer with the findings. With `teamctl`, exclude the other specialists and handle the remaining phases briefly.
+When the user asks only for a bug review, such as "run bugbot on this branch", use the `code-review` workflow with `bugbot` as the only specialist. Use the `economy` budget unless the user asks otherwise: do the review yourself, record it in `RUN.md` and answer with the findings. With `teamctl`, exclude the other specialists and handle the remaining phases briefly.
 
 ## Handle findings
 

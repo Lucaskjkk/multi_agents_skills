@@ -281,9 +281,9 @@ def validate_tasks(tasks, state):
         raise TeamError("invalid plan:\n- " + "\n- ".join(errors))
 
 
-def schedule(tasks, strategy):
+def schedule(tasks, strategy, cap=None):
     """Return execution waves. Tasks sharing a wave are independent and disjoint."""
-    limit = POLICY["max_parallel"] if strategy == "parallel" else 1
+    limit = (cap or POLICY["max_parallel"]) if strategy == "parallel" else 1
     done, waves = set(), []
     for phase in PHASES:
         todo = [t for t in tasks if t["phase"] == phase]
@@ -298,6 +298,18 @@ def schedule(tasks, strategy):
             done.update(t["id"] for t in wave)
             todo = [t for t in todo if t["id"] not in done]
     return waves
+
+
+def budget(state):
+    """Limits for a run. Runs created before budgets existed keep the full limits."""
+    b = dict(POLICY["budgets"][state.get("budget", "full")])
+    b["max_subagents"] += state.get("extra_subagents", 0)
+    b["max_rework"] += state.get("extra_rework", 0)
+    return b
+
+
+def waves_for(state):
+    return schedule(state["tasks"], state["strategy"], budget(state)["max_parallel"])
 
 
 # ------------------------------------------------------------------ state
@@ -337,7 +349,8 @@ class Run:
         s = self.s
         out = ["# Project status", "", "Document status: ready", "",
                f"- Run: {s['run_id']}", f"- Request: {s['request']}", f"- Workflow: {s['workflow']}",
-               f"- Mode: {s['mode']}", f"- Execution strategy: {s['strategy']}",
+               f"- Mode: {s['mode']}",
+               f"- Budget: {s.get('budget', 'full')} ({s.get('subagents_used', 0)}/{budget(s)['max_subagents']} subagents, {s.get('rework_used', 0)}/{budget(s)['max_rework']} rework rounds)", f"- Execution strategy: {s['strategy']}",
                f"- Current phase: {self.current() or 'complete'}", f"- Updated: {now()}", "",
                "## Phases", "", "| Phase | Status | Note |", "| --- | --- | --- |"]
         out += [f"| {p} | {v['status']} | {v.get('note', '')} |" for p, v in s["phases"].items()]
@@ -440,6 +453,7 @@ def cmd_init(run, a):
     head = git(run.repo, "rev-parse", "HEAD")
     run.s = {"version": POLICY["version"], "run_id": datetime.datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4],
              "request": a.request, "workflow": a.workflow, "mode": a.mode, "strategy": a.strategy,
+             "budget": a.budget, "subagents_used": 0, "rework_used": 0,
              "traits": traits, "specialists": chosen, "excluded": excluded, "phases": phases, "tasks": tasks,
              "approvals": [], "checks": [], "decisions_snapshot": "", "events": [],
              "baseline": head.strip() if head else None}
@@ -449,7 +463,7 @@ def cmd_init(run, a):
     run.log("run initialized")
     run.save()
     return {"run_id": run.s["run_id"], "specialists": chosen, "excluded": excluded, "phases": phases,
-            "waves": schedule(tasks, a.strategy)}
+            "budget": a.budget, "waves": waves_for(run.s)}
 
 
 def split(v):
@@ -489,7 +503,7 @@ def cmd_plan(run, a):
         run.s["strategy"] = a.strategy
         run.log(f"strategy set to {a.strategy}")
     run.save()
-    return {"strategy": run.s["strategy"], "waves": schedule(run.s["tasks"], run.s["strategy"]), "tasks": run.s["tasks"]}
+    return {"strategy": run.s["strategy"], "waves": waves_for(run.s), "tasks": run.s["tasks"]}
 
 
 # -------------------------------------------------------------- approvals
@@ -537,7 +551,7 @@ def start_blockers(run, t):
     latest = {x["risk"]: x["decision"] for x in run.s["approvals"] if x["scope"] == t["id"]}
     out += [f"the user denied '{r}'" for r, d in latest.items() if d == "denied" and r not in t.get("risks", [])]
     running = [x for x in run.s["tasks"] if x["status"] == "running"]
-    limit = POLICY["max_parallel"] if run.s["strategy"] == "parallel" else 1
+    limit = budget(run.s)["max_parallel"] if run.s["strategy"] == "parallel" else 1
     if len(running) >= limit:
         out.append(f"concurrency limit {limit} reached")
     out += [f"owned paths overlap running task {x['id']}" for x in running if overlap(t, x)]
@@ -588,6 +602,9 @@ def cmd_start(run, a):
     t = run.task(a.task)
     b = start_blockers(run, t)
     if a.execution == "native-subagent":
+        cap = budget(run.s)["max_subagents"]
+        if run.s.get("subagents_used", 0) >= cap:
+            b.append(f"subagent budget ({cap}) is used up; run inline or ask the user to extend it")
         if t["specialist"] == ORCH:
             b.append("orchestrator tasks run inline")
         if not (a.invocation or "").strip():
@@ -596,6 +613,8 @@ def cmd_start(run, a):
         b.append("the orchestrator can run only one inline task at a time")
     if b:
         raise TeamError(f"{t['id']} cannot start: " + "; ".join(b))
+    if a.execution == "native-subagent":
+        run.s["subagents_used"] = run.s.get("subagents_used", 0) + 1
     t["status"] = "running"
     t["attempts"] += 1
     t["execution"] = {"kind": a.execution, "invocation": a.invocation if a.execution == "native-subagent" else None,
@@ -829,6 +848,9 @@ def cmd_reopen(run, a):
         raise TeamError(f"cannot reopen '{a.phase}'")
     if any(t["status"] == "running" for t in s["tasks"]):
         raise TeamError("finish or reset running tasks before reopening a phase")
+    if s.get("rework_used", 0) >= budget(s)["max_rework"]:
+        raise TeamError("rework budget is used up; report the open problems or ask the user to extend it")
+    s["rework_used"] = s.get("rework_used", 0) + 1
     later = PHASES[PHASES.index(a.phase):]
     for p in later:
         if s["phases"][p]["status"] == "passed":
@@ -847,6 +869,18 @@ def cmd_reopen(run, a):
     run.log(f"reopened {a.phase}: {a.note}")
     run.save()
     return {"current": run.current()}
+
+
+def cmd_extend(run, a):
+    if a.subagents < 0 or a.rework < 0 or not (a.subagents or a.rework):
+        raise TeamError("give a positive --subagents or --rework")
+    if not a.evidence.strip():
+        raise TeamError("evidence of the user's approval is required")
+    run.s["extra_subagents"] = run.s.get("extra_subagents", 0) + a.subagents
+    run.s["extra_rework"] = run.s.get("extra_rework", 0) + a.rework
+    run.log(f"budget extended by {a.subagents} subagents and {a.rework} rework rounds: {a.evidence}")
+    run.save()
+    return budget(run.s)
 
 
 # ----------------------------------------------------------------- report
@@ -931,7 +965,11 @@ def render_reference():
     o += ["## Specialists", "", "| Specialist | Task kinds | Owns documents |", "| --- | --- | --- |"]
     o += [f"| {k} | {', '.join(P['kind_permissions'][v['kind']])} | {', '.join(v['owns_docs']) or '-'} |" for k, v in P["specialists"].items()]
     o += ["", f"When the owner of a required document is not selected, the orchestrator produces it. "
-          f"At most {P['max_parallel']} tasks run at once and a task gets {P['max_attempts']} attempts.", "", "## Modes", ""]
+          f"A task gets at most {P['max_attempts']} attempts.", "", "## Budgets", "",
+          "| Budget | Subagent launches | Parallel tasks | Rework rounds | Approach |", "| --- | --- | --- | --- | --- |"]
+    o += [f"| {k}{' (default)' if k == P['default_budget'] else ''} | {v['max_subagents']} | {v['max_parallel']} | {v['max_rework']} | {v['summary']} |"
+          for k, v in P["budgets"].items()]
+    o += ["", "## Modes", ""]
     for m, v in P["modes"].items():
         o.append(f"- `{m}`: phases {', '.join(v['phases'])}. Extra approvals: {', '.join(v['extra_approvals']) or 'none'}.")
     o += ["", "## Approvals", "", "Mandatory in every mode:", ""]
@@ -960,6 +998,7 @@ def build_parser():
         x.add_argument("--mode", default=POLICY["default_mode"], choices=list(POLICY["modes"]))
         x.add_argument("--traits", default="", help="comma-separated traits")
         x.add_argument("--strategy", default="sequential", choices=POLICY["strategies"])
+        x.add_argument("--budget", default=POLICY["default_budget"], choices=list(POLICY["budgets"]))
     q.add_argument("--request", required=True)
     q.add_argument("--include", default="")
     q.add_argument("--exclude", default="")
@@ -1005,6 +1044,10 @@ def build_parser():
     p.add_argument("phase")
     p.add_argument("--note", required=True)
     p.add_argument("--tasks", default="", help="implementation tasks to rerun")
+    p = c("extend-budget", "raise budget limits after the user approves", cmd_extend)
+    p.add_argument("--subagents", type=int, default=0)
+    p.add_argument("--rework", type=int, default=0)
+    p.add_argument("--evidence", required=True)
     c("report", "generate ENGINEERING_REPORT.md from the ledger", cmd_report).add_argument("--notes", required=True)
     return ap
 
@@ -1024,7 +1067,7 @@ def main(argv=None):
             tasks = draft_tasks(a.workflow, a.mode, traits, chosen)
             validate_tasks(tasks, {"workflow": a.workflow, "mode": a.mode, "specialists": chosen})
             out = {"specialists": chosen, "excluded": excluded, "phases": active_phases(a.workflow, a.mode),
-                   "tasks": tasks, "waves": schedule(tasks, a.strategy)}
+                   "tasks": tasks, "waves": schedule(tasks, a.strategy, POLICY["budgets"][a.budget]["max_parallel"])}
         else:
             run = Run(a.repo)
             if a.cmd != "init":

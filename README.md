@@ -68,6 +68,16 @@ Ask for the work in plain language, for example "Start a new project: fleet mana
 | `supervised` (default) | Full workflow, with approval of the architecture, the plan and sensitive work. |
 | `autonomous` | Full workflow within the approved scope. |
 
+Usage budgets control token spend:
+
+| Budget | Subagent launches | Use |
+| --- | --- | --- |
+| `economy` | 0 | Small tasks. One agent, one short document. |
+| `balanced` (default) | 4 | Most work. |
+| `full` | 12 | Only on request. |
+
+See [rules/budget.md](rules/budget.md).
+
 Every mode requires human approval for destructive operations, production deploys, irreversible database changes, changes to secrets or external infrastructure, and significant out-of-scope changes.
 
 ## Layout

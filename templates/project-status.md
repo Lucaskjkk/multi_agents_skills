@@ -2,7 +2,7 @@
 
 Document status: pending
 
-{{Request, workflow, mode, traits, starting commit}}
+{{Request, workflow, mode, budget and launches used, traits, starting commit}}
 
 ## Phases
 

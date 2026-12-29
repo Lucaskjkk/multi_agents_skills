@@ -10,6 +10,7 @@
 | Agent Skills compliance | Frontmatter of all skills | `test_spec_compliance`; official `agentskills validate` on the installed bundle |
 | Platform adapters and fallback | `adapters/`, `scripts/install.py` | `AdapterTests`, fallback tests |
 | Three modes and mandatory approvals | `core/policy.json` | Approval and planning tests |
+| Usage budgets | `rules/budget.md`, `core/policy.json` | `test_budget_limits` |
 | Safe parallelism | `validate_tasks`, `schedule`, `start_blockers` | Ordering, overlap and concurrency tests |
 | Natural-language routing | `routing` in policy | Scenario tests |
 | Validation scenarios | `tests/scenarios/` | `ScenarioTests` |

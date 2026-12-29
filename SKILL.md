@@ -33,7 +33,7 @@ Paths in this file are relative to the directory containing it. `project-context
 
 ## Execution
 
-Read [rules/orchestration.md](rules/orchestration.md) and [rules/team-protocol.md](rules/team-protocol.md) first. Exact selection, phase and approval rules are in [rules/orchestration-policy.md](rules/orchestration-policy.md).
+Read [rules/budget.md](rules/budget.md), [rules/orchestration.md](rules/orchestration.md) and [rules/team-protocol.md](rules/team-protocol.md) first. The budget rules take precedence on how much to delegate and document. Exact selection, phase and approval rules are in [rules/orchestration-policy.md](rules/orchestration-policy.md).
 
 ### 1. Understand and route
 
@@ -47,13 +47,13 @@ Inspect the repository, then pick one workflow:
 | Investigate or fix a failure | [debugging](workflows/debugging.md) |
 | Assess code, architecture or risk | [code-review](workflows/code-review.md) |
 
-Choose the mode: `planning` (no source changes), `supervised` (default, approval gates) or `autonomous` (only on request).
+Choose the mode: `planning` (no source changes), `supervised` (default, approval gates) or `autonomous` (only on request). Then choose the usage budget: `economy`, `balanced` or `full`.
 
 Ask the user only when missing information would materially change the architecture or implementation and cannot be found in the repository. Batch those questions. Record everything else as an assumption.
 
 ### 2. Assemble the team
 
-Determine the traits of this specific piece of work and select specialists using the policy tables. Tell the user briefly which workflow, mode and specialists you chose. Do work yourself when no specialist is warranted.
+Determine the traits of this specific piece of work and select specialists using the policy tables. Tell the user briefly which workflow, mode, budget and specialists you chose. Do work yourself when no specialist is warranted.
 
 | Specialist | Brings |
 | --- | --- |
@@ -73,11 +73,11 @@ Determine the traits of this specific piece of work and select specialists using
 
 Discovery, architecture, planning, implementation, integration, QA, bugbot review, security review, delivery. The workflow and mode decide which apply. For each phase, dispatch ready tasks, review their results, and close the phase through its gate.
 
-Apply [architecture](rules/architecture.md), [coding standards](rules/coding-standards.md), [security](rules/security.md), [testing](rules/testing.md) and [git workflow](rules/git-workflow.md).
+Apply, as relevant, [architecture](rules/architecture.md), [coding standards](rules/coding-standards.md), [security](rules/security.md), [testing](rules/testing.md) and [git workflow](rules/git-workflow.md).
 
 ### 4. Delegate
 
-Delegate substantial tasks to subagents without waiting to be asked. No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
+Delegate within the budget's launch limit; you need not ask before each launch. No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
 
 | Harness | Built-in agent to launch |
 | --- | --- |
@@ -90,22 +90,22 @@ Delegate substantial tasks to subagents without waiting to be asked. No subagent
 
 Tool and agent names vary between versions, so check what your delegation tool accepts.
 
-If delegation is unavailable, carry out each task yourself in dependency order, following that specialist's skill, and record it as inline.
+If delegation is unavailable or over budget, carry out each task yourself in dependency order, following that specialist's skill, and record it as inline.
 
 ### 5. Review
 
-Before accepting a task, open the changed files, confirm they stay within owned paths and match the contracts, and check the evidence. Send incomplete work back.
+Before accepting a task, look over the diff, confirm they stay within owned paths and match the contracts, and check the evidence. Send incomplete work back.
 
 ## Deliverables
 
-In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `BUG_REVIEW.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from the files in `templates/`, such as [prd.md](templates/prd.md). Documents that do not apply say so and why. Plus the working software when the mode includes implementation.
+In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_CONTRACTS.md`, `IMPLEMENTATION_PLAN.md`, `DECISIONS.md`, `TEST_REPORT.md`, `BUG_REVIEW.md`, `SECURITY_REVIEW.md`, `PROJECT_STATUS.md` and `ENGINEERING_REPORT.md`, built from the files in `templates/`, such as [prd.md](templates/prd.md). Documents that do not apply say so and why. In the `economy` budget a single `RUN.md` replaces them. Plus the working software when the mode includes implementation.
 
 ## Quality criteria
 
 - Every phase reported as passed has verified deliverables.
 - Every acceptance criterion traces to a result.
 - Documents agree with each other and with the code.
-- No specialist was activated without a reason.
+- No specialist was activated without a reason, and the budget was respected.
 
 ## Constraints
 
@@ -116,4 +116,4 @@ In `project-context/`: `PRD.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_C
 
 ## Handoff
 
-Finish by giving the user the outcome, what was built or found, actual verification results, known limitations, how to run it, and the path to `project-context/ENGINEERING_REPORT.md`.
+Finish by giving the user the outcome, what was built or found, actual verification results, known limitations, how to run it, and the path to the report in `project-context/`.

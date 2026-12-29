@@ -144,7 +144,15 @@ Phases: discovery, planning, qa, bugbot, security, delivery
 | security-engineer | design, review | SECURITY_REVIEW.md |
 | technical-writer | docs, review | - |
 
-When the owner of a required document is not selected, the orchestrator produces it. At most 3 tasks run at once and a task gets 3 attempts.
+When the owner of a required document is not selected, the orchestrator produces it. A task gets at most 3 attempts.
+
+## Budgets
+
+| Budget | Subagent launches | Parallel tasks | Rework rounds | Approach |
+| --- | --- | --- | --- | --- |
+| economy | 0 | 1 | 1 | One agent does everything inline and writes a single short document. |
+| balanced (default) | 4 | 2 | 1 | A few subagents for the work that benefits most; short documents. |
+| full | 12 | 3 | 2 | Broad delegation and complete documentation. |
 
 ## Modes
 
