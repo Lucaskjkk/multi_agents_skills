@@ -11,7 +11,7 @@ Speak normally. If your harness does not pick up the skill, name it: `/ai-engine
 | Refactor this application following Clean Architecture. | refactoring | supervised | architect, QA, bugbot, and the owners of the affected code |
 | Build an ML pipeline for vehicle failure prediction. | new-project | supervised | product, architect, ML, QA, bugbot |
 
-The orchestrator adjusts the team after inspecting your repository.
+The orchestrator adjusts the team after inspecting your repository and, in T3 Code, shows that team in the sidebar automatically.
 
 ## Steering a run
 

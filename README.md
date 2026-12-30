@@ -47,7 +47,7 @@ Download https://github.com/Lucaskjkk/multi_agents_skills/raw/main/dist/ai-engin
 
 Then open the command palette (`Ctrl+K` or `Cmd+K`), run **Restart agent session** (or start a new thread on mobile), and type `/ai-engineering-team`.
 
-Turn on **Settings → Labs → Thread groups** to see the project manager and each specialist together in one group on desktop and mobile.
+Turn on **Settings → Labs → Thread groups**. Then each call to the skill shows the project manager and only the specialists that request needs, in one group on desktop and mobile.
 
 ### Optional installer
 

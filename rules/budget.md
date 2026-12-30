@@ -16,7 +16,7 @@ Tell the user the level and its subagent limit in one line when you start.
 
 | | economy | balanced | full |
 | --- | --- | --- | --- |
-| Who works | You, inline | You, plus subagents for the most valuable tasks | Subagents for substantial tasks |
+| Who works | You, inline. In T3 Code the selected specialists still appear in the group | You, plus subagents for the most valuable tasks | Subagents for substantial tasks |
 | Documents | One file, `project-context/RUN.md` | The standard files, a few lines per section | The standard files in full |
 | Design-time reviews | Skipped unless auth, multi-tenant or sensitive data is involved | One combined design review at most | As planned |
 | Checks after a fix | Affected tests, then the relevant suite once | Affected tests, then the full suite once | Full suite |
