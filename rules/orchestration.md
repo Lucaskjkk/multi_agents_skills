@@ -10,7 +10,7 @@ This procedure needs no scripts or extra software. Apply the tables in [orchestr
 
 ## 2. Start the run
 
-- Select specialists from the workflow's table. You may add or drop one when the project justifies it; record why. In `planning` mode keep only specialists with design work.
+- Select specialists from the workflow's table. You may add or drop one when the project justifies it; record why. In `planning` mode keep only specialists with design work. Show the selected team as described in [visible-team.md](visible-team.md).
 - Create `project-context/` in the target repository and start `PROJECT_STATUS.md` from [its template](../templates/project-status.md). Record the request, workflow, mode, budget, traits, team and the current git commit.
 - Mark phases outside the workflow or mode as `skipped`, with the reason.
 - If `project-context/` exists, resume an unfinished run when the user wants that. For a new run, move the old plan, reports, status and logs to `project-context/history/<date>/` and keep requirements, architecture, schema, contracts and decisions.

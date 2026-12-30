@@ -35,7 +35,7 @@ Paths in this file are relative to the directory containing it. `project-context
 
 ## Execution
 
-Read [rules/budget.md](rules/budget.md), [rules/orchestration.md](rules/orchestration.md) and [rules/team-protocol.md](rules/team-protocol.md) first. The budget rules take precedence on how much to delegate and document. Exact selection, phase and approval rules are in [rules/orchestration-policy.md](rules/orchestration-policy.md).
+Read [rules/budget.md](rules/budget.md), [rules/visible-team.md](rules/visible-team.md), [rules/orchestration.md](rules/orchestration.md) and [rules/team-protocol.md](rules/team-protocol.md) first. The budget rules take precedence on how much to delegate and document. Exact selection, phase and approval rules are in [rules/orchestration-policy.md](rules/orchestration-policy.md).
 
 ### 1. Understand and route
 
@@ -55,7 +55,7 @@ Ask the user only when missing information would materially change the architect
 
 ### 2. Assemble the team
 
-Determine the traits of this specific piece of work and select specialists using the policy tables. Tell the user briefly which workflow, mode, budget and specialists you chose. Do work yourself when no specialist is warranted.
+Determine the traits of this specific piece of work and select specialists using the policy tables. Open only the specialists the request needs. Then show the team: in T3 Code, create the sidebar group and one conversation per selected specialist; elsewhere, name the team. Tell the user briefly which workflow, mode, budget and specialists you chose. Do work yourself when no specialist is warranted.
 
 | Specialist | Brings |
 | --- | --- |
@@ -81,8 +81,7 @@ Apply, as relevant, [architecture](rules/architecture.md), [coding standards](ru
 
 Delegate within the budget's launch limit; you need not ask before each launch.
 
-In T3 Code, first follow [rules/t3-team.md](rules/t3-team.md), which shows the team as a group of conversations under you as project manager. Elsewhere, or when that layout is unavailable, use the table below.
- No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
+In T3 Code, send work to the specialist threads already shown in the group, following [rules/t3-team.md](rules/t3-team.md). Elsewhere, or when that layout is unavailable, use the table below. No subagent registration is needed: launch the harness's built-in general-purpose agent and give it the assignment with the absolute path of the specialist skill. If an `aet-<specialist>` agent happens to be registered, you may use it.
 
 | Harness | Built-in agent to launch |
 | --- | --- |

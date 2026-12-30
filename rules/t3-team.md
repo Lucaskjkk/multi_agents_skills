@@ -1,12 +1,12 @@
 # Team group in T3 Code
 
-In T3 Code, show the team as one group in the thread list, on desktop, web and mobile: the project manager on top and one conversation per specialist below it. The user talks to the manager.
+In T3 Code, show the team as one group in the thread list, on desktop, web and mobile: the project manager on top and one conversation per specialist below it. The user talks to the manager. Do this automatically whenever this skill runs. The user does not need to ask for it.
 
 ```text
 [Project name]
   🧭 Project manager
   Backend
-  Frontend
+  Database
   Bugbot
 ```
 
@@ -17,23 +17,31 @@ Tool names and parameters change between versions. Read each tool's schema befor
 Use this layout when `create_threads` and `t3_thread_group` are available, the budget allows delegation, and the user has not asked to keep everything in one conversation.
 
 - If T3 tools exist but `t3_thread_group` does not, tell the user once that **Settings → Labs → Thread groups** enables the grouped view, and continue with normal subagents.
-- In the `economy` budget, work alone and create no group.
+- In the `economy` budget, still show the group and the selected specialist threads, and do the work in the manager thread.
 
-## Set up
+## Set up the roster
+
+As soon as you have selected the specialists and know the request:
 
 1. Get your own thread id from `currentThreadId` in `t3_thread_list`.
 2. Rename this thread with `t3_thread_update` to "🧭 Project manager" in the user's language.
 3. Put this thread in a new group named after the project with `t3_thread_group`, before creating any other thread, so the manager stays first. If this thread is already in a group, keep that group.
-4. Record your thread id and each specialist's thread id in the status file.
+4. Create one idle thread per selected specialist with `create_threads`. Give each a title with only the role, in the user's language, such as "Backend" or "Bugbot". Omit the prompt so the thread stays idle and uses no tokens. Threads started this way join this group.
+5. Confirm every specialist thread is in the group. Add any that are missing with `t3_thread_group`.
+6. Record your thread id and each specialist's thread id in the status file.
+7. Tell the user in one line which specialists are on the team.
+
+Create a thread only for a selected specialist. A backend-only request gets no frontend thread. A frontend-only request gets no backend thread. If later work needs a specialist that was not selected, add that specialist, create its thread, and note why.
+
+Reuse this group if the user continues the same project in the manager thread. Do not create a second thread for a specialist that already has one.
 
 ## Give work to a specialist
 
-- Open one thread per specialist, only when it has work. Use `create_threads`, which keeps the new thread in this same checkout. Title it with the role, such as "Backend".
+- When a specialist has a ready task, send it to that thread with `t3_thread_send`.
 - Do not use `delegate_task` or provider subagents for these, because those do not appear in the group.
-- Confirm the new thread is in the group and add it with `t3_thread_group` if needed.
-- Send later tasks for the same specialist to its existing thread with `t3_thread_send`.
 - Each task sent counts toward the budget's launch limit.
 - Threads share the checkout, so run tasks together only when their owned paths are disjoint.
+- A specialist with no current task stays idle in the group.
 
 Start every assignment with this, filled in:
 

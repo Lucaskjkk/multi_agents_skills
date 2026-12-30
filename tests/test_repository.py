@@ -61,6 +61,14 @@ class SkillTests(unittest.TestCase):
                 for s in SECTIONS:
                     self.assertIn(f"\n## {s}\n", body)
 
+    def test_team_appears_without_being_asked(self):
+        t3 = (ROOT / "rules" / "t3-team.md").read_text()
+        self.assertIn("whenever this skill runs", t3)
+        self.assertIn("Create a thread only for a selected specialist", t3)
+        visible = (ROOT / "rules" / "visible-team.md").read_text()
+        self.assertIn("without waiting to be asked", visible)
+        self.assertIn("rules/visible-team.md", (ROOT / "SKILL.md").read_text())
+
     def test_default_path_needs_no_python(self):
         main = (ROOT / "SKILL.md").read_text()
         self.assertNotRegex(main, r"teamctl|scripts/|Python")

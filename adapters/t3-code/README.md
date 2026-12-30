@@ -4,7 +4,7 @@ T3 Code drives other harnesses, so there is no separate adapter. Copy the `ai-en
 
 ## Delegation
 
-- **Grouped threads (default)** put the manager and specialists in one thread group. See [rules/t3-team.md](../../rules/t3-team.md). This needs **Settings → Labs → Thread groups**.
+- **Grouped threads (default)** appear automatically when the skill runs. The manager creates one idle thread per selected specialist so the sidebar shows the team. See [rules/t3-team.md](../../rules/t3-team.md). This needs **Settings → Labs → Thread groups**.
 
 - **Provider-native subagents** use the provider's built-in general-purpose agent, or `aet-*` agents if installed.
 - **`delegate_task`** starts a child thread, optionally on another provider or model or in an isolated git worktree. Pass the full assignment. For a linked machine, the skill must exist at the same path there, so prefer a project-level install committed to the repository.
